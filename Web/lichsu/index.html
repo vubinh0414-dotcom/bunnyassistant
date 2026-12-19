@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Lịch sử thông báo</title>
+<style>
+:root{--ink:#1c2523;--mute:#74807c;--glass:rgba(255,255,255,.74);--glass2:rgba(255,255,255,.92);--edge:rgba(255,255,255,.95);--line:rgba(20,45,40,.09);--accent:#3b7d77;--in:#2b8a58;--out:#d14b3f;--bg:#f1f2f4;--b1:#e3eeea;--b2:#f1f2f4;--b3:#eaedf1;--bubble:#ffffff;--navline:rgba(50,85,80,.2);--inset:rgba(30,60,55,.06);--inset-on:rgba(59,125,119,.16);--shadow:0 6px 20px rgba(30,55,50,.09)}
+html[data-theme=dark]{--ink:#eef3f1;--mute:#9aa7a3;--glass:rgba(42,52,50,.66);--glass2:rgba(72,86,83,.72);--edge:rgba(255,255,255,.11);--line:rgba(255,255,255,.09);--accent:#6cc0b4;--in:#63d494;--out:#ff7b6b;--bg:#111514;--b1:#1b332f;--b2:#111514;--b3:#182120;--bubble:#33403d;--navline:rgba(255,255,255,.14);--inset:rgba(255,255,255,.08);--inset-on:rgba(108,192,180,.22);--shadow:0 8px 24px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:15px/1.4 -apple-system,system-ui,sans-serif;color:var(--ink);background:var(--bg);height:100vh;overflow:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(60% 40% at 12% 12%,var(--b1),transparent 70%),radial-gradient(60% 45% at 95% 40%,var(--b3),transparent 70%),radial-gradient(75% 45% at 30% 92%,var(--b2),transparent 70%)}
+main{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 112px)}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:30px;letter-spacing:-.5px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:22px;box-shadow:var(--shadow),inset 0 1px 0 var(--edge);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+button,input,select{font:inherit;color:inherit;border:0;background:none;outline:0}
+.btn{padding:10px 16px;border-radius:14px;background:var(--glass2);border:1px solid var(--edge);font-weight:600}
+.btn.pri{background:linear-gradient(135deg,#4a928a,#336b65);color:#fff}
+.btn.danger{color:var(--out)}
+.group .field,.group .btn:not(.pri),.group .chip,.dialog .btn:not(.pri){background:var(--inset);border-color:transparent;box-shadow:none}
+.group .chip.on{background:var(--inset-on)}
+.round{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.field{display:block;width:100%;padding:12px 14px;border-radius:14px;background:var(--glass2);border:1px solid var(--edge);font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chip{flex:none;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 13px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);font-size:13px}
+.chip.on{background:var(--glass2);color:var(--accent);font-weight:700}
+.card{padding:4px 14px;margin-top:12px}
+.row{display:flex;gap:12px;padding:12px 0;align-items:flex-start}
+.row+.row{border-top:1px solid var(--line)}
+.ava{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.grow{flex:1;min-width:0}
+.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ava.ic{background:none!important;box-shadow:0 1px 5px rgba(0,0,0,.22)}
+.ava img{width:100%;height:100%;border-radius:inherit;display:block}
+.avw{position:relative;flex:none;width:42px;height:42px}
+.avw .ava{width:42px;height:42px}
+.avw>.ava:first-child{border-radius:50%}
+.avw .ava.badge{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:7px;font-size:11px;border:2px solid var(--bg)}
+.note{margin:12px 0 14px;padding:12px 14px;border-radius:18px;background:rgba(224,122,63,.18);border:1px solid rgba(224,122,63,.55)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.small{font-size:12px;color:var(--mute);flex:none}
+.trl{font-size:13px;line-height:1.4;color:var(--accent);margin-top:6px;padding-left:9px;border-left:2px solid var(--accent);white-space:pre-wrap}
+.item .trl,.bubble .trl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.trl:empty{display:none}
+.trbox{margin-top:12px}
+.trbox .trl{display:block;-webkit-line-clamp:unset;overflow:visible}
+.trbox .trl:empty{display:block}
+.trbox .trl:empty::before{content:attr(data-wait);opacity:.7}
+.trbox .trl[data-err]:empty::before{content:attr(data-fail)}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ndot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#63a897;margin-left:7px;vertical-align:middle;box-shadow:0 0 0 3px rgba(99,168,151,.22)}
+.seen{display:flex;align-items:center;gap:12px;margin:18px 4px 2px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mute);opacity:.6}
+.seen::before,.seen::after{content:'';flex:1;height:1px;background:currentColor;opacity:.55}
+.day{margin:18px 4px 0;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.apphead{display:flex;align-items:center;gap:8px;padding:10px 0 2px;font-weight:700}
+.apphead .ava{width:26px;height:26px;border-radius:8px;font-size:13px}
+.item{padding:9px 0}
+.item+.item{border-top:1px solid var(--line)}
+.empty{text-align:center;padding:34px 20px;margin-top:14px;color:var(--mute)}
+.empty button{margin-top:14px;color:var(--ink)}
+.bubble{max-width:86%;padding:10px 14px;margin:6px 0;border-radius:18px 18px 18px 6px}
+.time{text-align:center;margin-top:14px}
+.sums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sums>div{padding:14px}
+.sums .wide{grid-column:1/-1}
+.sums strong{display:block;font-size:20px}
+.in{color:var(--in)}.out{color:var(--out)}
+nav{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 10px);height:66px;z-index:5;touch-action:none;-webkit-user-select:none;user-select:none}
+#navshape{position:absolute;left:0;top:-26px;width:100%;height:92px;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);background:var(--glass)}
+nav::after{content:'';position:absolute;left:-14px;right:-14px;top:-26px;bottom:-18px}
+#navline{position:absolute;left:0;top:-26px;width:100%;height:92px;overflow:visible;pointer-events:none}
+#bubble{position:absolute;top:-24px;left:0;width:50px;height:50px;border-radius:50%;background:linear-gradient(150deg,#63a897,#3d7c70);border:2px solid rgba(255,255,255,.88);box-shadow:0 5px 16px rgba(20,45,40,.28);display:grid;place-items:center;color:#fff;pointer-events:none}
+#bubble svg{width:24px;height:24px}
+#tabs{position:relative;display:grid;grid-template-columns:repeat(5,1fr);height:100%;padding:0 26px}
+#tabs button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9px;font-size:11px;gap:3px;color:var(--mute)}
+#tabs svg{width:23px;height:23px;transition:opacity .15s}
+#tabs button.on{color:var(--accent);font-weight:700}
+#tabs button.on svg{opacity:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 30px)}
+.sheet>.inner{position:relative}
+.bar{display:flex;align-items:center;gap:10px;position:sticky;top:calc(-1 * env(safe-area-inset-top) - 10px);z-index:2;margin:calc(-1 * env(safe-area-inset-top) - 10px) -16px 0;padding:calc(env(safe-area-inset-top) + 16px) 16px 10px;background:var(--bg)}
+.bar h2{flex:1;text-align:center;font-size:19px}
+.group{margin-top:14px;padding:14px;display:grid;gap:10px}
+.group h3{font-size:13px;color:var(--mute)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:12px;padding:10px 0}
+.check+.check{border-top:1px solid var(--line)}
+.mask{position:fixed;inset:0;z-index:20;background:rgba(10,22,20,.36);display:grid;place-items:center;padding:28px}
+.dialog{width:100%;max-width:340px;padding:20px;background:rgba(253,254,254,.97)}
+html[data-theme=dark] .dialog{background:rgba(40,50,48,.97)}
+.dialog .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 124px);z-index:30;padding:10px 16px;border-radius:99px;background:rgba(25,34,32,.92);color:#fff;font-size:13px;width:max-content;max-width:85%;text-align:center}
+[hidden]{display:none!important}
+.pie{display:block;margin:6px auto;width:220px;height:220px}
+.lgi{display:inline-flex;border-radius:9px;flex:none}
+.lgi .ava{width:28px;height:28px;border-radius:8px;font-size:13px}
+.dot{width:12px;height:12px;border-radius:4px;flex:none;margin-top:4px}
+ol{padding-left:20px;display:grid;gap:6px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main id="main"></main>
+<nav>
+  <div id="navshape"></div>
+  <svg id="navline"><path fill="none" stroke="var(--navline)" stroke-width="1.5"/></svg>
+  <div id="bubble"></div>
+  <div id="tabs"></div>
+</nav>
+<div id="sheet" class="sheet" hidden></div>
+<div id="mask" class="mask" hidden></div>
+<div id="toast" hidden></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<input id="avfile" type="file" accept="image/*" hidden>
+<input id="icfile" type="file" accept="image/*" hidden>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+
+/* ---------- cầu nối: iOS, Android (sau này), hoặc trình duyệt để xem thử ---------- */
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return this['_'+k]??null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){this['_'+k]=v}}};
+const isNative = !!(window.webkit?.messageHandlers?.native || window.AndroidBridge);
+async function call(cmd, args = {}) {
+  if (window.webkit?.messageHandlers?.native) return window.webkit.messageHandlers.native.postMessage({cmd, ...args});
+  if (window.AndroidBridge) return JSON.parse(await window.AndroidBridge.call(JSON.stringify({cmd, ...args})));
+  const all = JSON.parse(ls.get('nl_items') || '[]');
+  if (cmd === 'list') return JSON.stringify(all);
+  if (cmd === 'add') { const ids = new Set(all.map(i=>i.id)); const n = JSON.parse(args.items).filter(i=>!ids.has(i.id)); ls.set('nl_items', JSON.stringify(all.concat(n))); return n.length; }
+  if (cmd === 'delete') { const d = new Set(args.ids); ls.set('nl_items', JSON.stringify(all.filter(i=>!d.has(i.id)))); return true; }
+  if (cmd === 'getPrefs') return ls.get('nl_prefs');
+  if (cmd === 'setPrefs') { ls.set('nl_prefs', args.json); return true; }
+  if (cmd === 'share') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([args.content],{type:'application/json'})); a.download = args.name; a.click(); return true; }
+  if (cmd === 'http') { const r = await fetch(args.url, {method:'POST', body:args.body}); return {status:r.status, text:await r.text()}; }
+  if (cmd === 'aiStatus') return 'browser';
+  if (cmd === 'icon') return '';
+  if (cmd === 'ai') return {ok:false};
+  return true;
+}
+
+/* ---------- ngôn ngữ ---------- */
+const L = {
+vi:{t_feed:'Thông báo',t_chat:'Hội thoại',t_money:'Tài chính',t_stats:'Thống kê',t_archive:'Lưu trữ',archive:'Lưu trữ',unarchive:'Bỏ lưu trữ',archived:'Đã lưu trữ',unarchived:'Đã bỏ lưu trữ',noArchive:'Chưa có thông báo nào được lưu trữ. Mở một thông báo rồi bấm Lưu trữ để giữ lại, không bị xoá theo thời hạn lưu.',search:'Tìm trong thông báo…',all:'Tất cả',today:'Hôm nay',yesterday:'Hôm qua',more:'Xem thêm',
+empty:'Chưa có thông báo nào.',guideBtn:'Cách bật ghi thông báo',noMatch:'Không tìm thấy.',noChat:'Chưa có hội thoại. App chat chưa tự nhận ra thì thêm ở nút +.',noMoney:'Chưa có giao dịch có dấu + hoặc −. Thiếu app ngân hàng thì thêm ở nút +.',
+addApp:'Thêm app',chatApps:'App chat',moneyApps:'App tài chính',done:'Xong',noApps:'Chưa có app nào gửi thông báo.',msgs:'tin',delete:'Xoá',cancel:'Huỷ',ok:'Đồng ý',askDel:'Xoá thông báo này?',askDelConv:'Xoá toàn bộ hội thoại này?',
+month:'Tháng này',lastMonth:'Tháng trước',d7:'7 ngày',d30:'30 ngày',custom:'Tuỳ chọn',from:'Từ ngày',to:'Đến ngày',income:'Thu vào',expense:'Chi ra',net:'Chênh lệch',byApp:'Theo app',txns:'Giao dịch',unparsed:'thông báo không đọc được số tiền +/−',
+aiBtn:'Nhận xét thu chi bằng AI trên máy',aiWait:'Đang phân tích…',aiNo:'Máy này chưa dùng được AI của Apple (cần bật Apple Intelligence). Số liệu phía trên vẫn đầy đủ.',aiNote:'AI có thể nhận xét sai. Con số phía trên do app tự cộng.',
+total:'thông báo',other:'Khác',settings:'Cài đặt',theme:'Giao diện',auto:'Tự động',light:'Sáng',dark:'Tối',lang:'Ngôn ngữ',keep:'Lưu thông báo trong',w1:'1 tuần',m1:'1 tháng',m3:'3 tháng',forever:'Vĩnh viễn',askKeep:'Thông báo cũ hơn mốc này sẽ bị xoá hẳn (thông báo đã Lưu trữ vẫn được giữ). Tiếp tục?',
+ava:'Ảnh đại diện',avaHint:'Chạm vào ảnh để chọn ảnh cho cuộc hội thoại này',avaDel:'Xóa ảnh',backup:'Sao lưu',export:'Xuất JSON',import:'Nhập JSON',imported:'Đã thêm {n} thông báo',badFile:'File không đúng định dạng',sheet:'Google Sheet (Apps Script)',url:'URL ứng dụng web (/exec)',token:'Token',push:'Đẩy lên Sheet',pull:'Tải về từ Sheet',autoSync:'Tự đẩy khi mở app',mask:'Che mã OTP khi đẩy',pushed:'Đã đẩy {n} dòng mới',needUrl:'Nhập URL https và token trước',err:'Lỗi: ',danger:'Dữ liệu',demo:'Thêm dữ liệu mẫu',wipe:'Xoá tất cả',askWipe:'Xoá toàn bộ thông báo trong máy? Không khôi phục được.',
+guide:['Mở app Phím tắt, tạo tự động hoá mới.','Chọn “Thông báo”, rồi chọn các app cần lưu.','Thêm tác vụ “Lưu thông báo” của Bunny Assistant.','Điền các ô bằng biến cùng tên của thông báo (giống Renotify): Ứng dụng, Tiêu đề, Phụ đề, Nội dung, Ngày. Ô Bundle ID cũng chọn biến Ứng dụng.','Chọn chạy ngay, tắt “Hỏi trước khi chạy”.'],guideNote:'Cần iOS 27. Chỉ lưu được thông báo đến sau khi bật.',
+badMap:'Có thông báo bị lưu thiếu tiêu đề và nội dung',badMapSub:'Thường do các ô trong tác vụ Lưu thông báo chưa gán đúng biến (Ứng dụng, Tiêu đề, Phụ đề, Nội dung). Xem lại hướng dẫn, thông báo cũ bị lỗi thì xoá đi.',
+icons:'Tải icon app (gửi tên app tới Apple)',
+delBroken:'Xoá thông báo lỗi',askDelBroken:'Xoá {n} thông báo bị lưu lỗi?',
+recapDesc:'Dùng AI của Apple chạy ngay trên iPhone này. Nội dung thông báo không gửi đi đâu.',recap_today:'Recap hôm nay',recap_yesterday:'Recap hôm qua',recap_d7:'Recap 7 ngày qua',recap_d30:'Recap 30 ngày qua',recap_all:'Recap toàn bộ',recap_custom:'Recap khoảng đã chọn',
+secShow:'Hiện',secHide:'Ẩn',setSynced:'Đã sao lưu lên Sheet (thông báo + cài đặt)',setRestored:'đã khôi phục cài đặt',needScript:'Cần dán bản Code.gs mới vào Google Sheet và Triển khai lại để sao lưu cài đặt',anyDay:'Mọi ngày',pickDay:'Chọn ngày',icTitle:'Icon app',icHint:'App nào không tự lấy được icon thì chọn ảnh để đặt tay.',icPick:'Chọn ảnh',aiTxTitle:'AI nhận giao dịch',aiTxOn:'Bật',aiTxOff:'Tắt',aiTxDesc:'Thông báo của app trong mục Tài chính mà quy tắc bên dưới và cách nhận dấu +/- đều không nhận ra sẽ được Apple Intelligence trên máy đọc để phân biệt thu / chi và lấy số tiền. Nội dung không gửi đi đâu. Kết quả được nhớ lại. AI có thể sai nên quy tắc regex luôn được ưu tiên.',aiTxReset:'Cho AI đọc lại từ đầu',aiTxResetOk:'Đã xóa kết quả AI đã nhớ',aiTxBusy:'AI đang đọc thêm thông báo…',andTitle:'Android: đọc thông báo',andDesc:'Bunny Assistant đọc trực tiếp thông báo của máy, không cần Phím tắt. Cấp quyền Truy cập thông báo, rồi chọn app được lưu (nút ⚙ ở ngăn kéo bên trái, hoặc nút bên dưới).',andPerm:'Cấp quyền đọc thông báo',andFilter:'Chọn app được lưu',andBattery:'Tắt tối ưu pin cho app',andOn:'Đã cấp quyền đọc thông báo.',andOff:'Chưa cấp quyền: app chưa nhận được thông báo nào.',seen:'Đã xem',finRules:'Quy tắc nhận giao dịch',finHint:'Thêm regex (JavaScript) để app nhận ra giao dịch trong thông báo. Nhóm () đầu tiên (hoặc nhóm đặt tên amount) là số tiền. Quy tắc nào khớp trước thì dùng, không khớp thì dùng cách nhận dấu +/- như cũ. Chỉ áp dụng cho app đã thêm vào mục Tài chính.',finForm:'Thêm / sửa quy tắc',finName:'Tên quy tắc',finApp:'Tên app chứa chữ này (để trống = mọi app)',finRe:'Regex, ví dụ: số tiền\\s*([\\d.,]+)\\s*VND',finOut:'Chi',finIn:'Thu',finAll:'Mọi app',finEdit:'Sửa',finTest:'Thử',finSave:'Lưu',finOK:'Khớp {n} thông báo',finNone:'Không khớp thông báo nào',finBad:'Regex không hợp lệ',finNeed:'Cần nhập regex',mergeTitle:'Gộp hội thoại',mergeDesc:'Dùng khi app tách cùng một người thành 2 hội thoại.',mergeBtn:'Gộp',unmerge:'Tách ra',mergeHint:'Chọn hội thoại muốn gộp vào. Tin nhắn của cả hai sẽ hiện chung.',merged:'Đã gộp',openApp:'Mở app',askScheme:'Chưa biết cách mở {app}. Nhập địa chỉ mở app (URL scheme), ví dụ tg:// cho Telegram:',openFail:'Không mở được app. Kiểm tra lại địa chỉ mở app.',trTitle:'Dịch tiếng Trung',trDesc:'Thông báo có chữ Hán sẽ được dịch tự động và hiện ngay bên dưới. Google: chính xác hơn, đoạn chữ Hán được gửi lên Google để dịch. AI trên máy: riêng tư, cần bật Apple Intelligence.',trGoogle:'Google',trAi:'AI trên máy',trOff:'Tắt',trBox:'Bản dịch',trWait:'Đang dịch…',trFail:'Không dịch được',
+recapNote:'AI có thể tóm tắt sai, số liệu thật ở biểu đồ bên dưới.',rc_total:'{n} thông báo từ {a} app.',rc_top:'Nhiều nhất: ',rc_chat:'{n} cuộc hội thoại, nhiều nhất: ',rc_money:'Thu {in}, chi {out} ({n} giao dịch).',aiTitle:'Apple Intelligence',ai_ready:'Sẵn sàng. Máy này dùng được AI nhận xét thu chi.',ai_off:'Máy hỗ trợ nhưng chưa bật. Vào Cài đặt > Apple Intelligence & Siri để bật.',ai_device:'Máy này không hỗ trợ Apple Intelligence.',ai_downloading:'Đang tải model AI về máy. Đợi một lúc rồi mở lại.',ai_os:'iOS dưới 26 nên không có AI.',ai_nosdk:'Bản build này không có AI vì build bằng Xcode dưới 26. Build lại bằng Xcode 26 trở lên.',ai_unknown:'Không xác định được.',ai_browser:'Chỉ kiểm tra được trên iPhone.'},
+en:{t_feed:'Alerts',t_chat:'Chats',t_money:'Money',t_stats:'Stats',t_archive:'Archive',archive:'Archive',unarchive:'Unarchive',archived:'Archived',unarchived:'Removed from archive',noArchive:'Nothing archived yet. Open a notification and tap Archive to keep it, regardless of the retention period.',search:'Search notifications…',all:'All',today:'Today',yesterday:'Yesterday',more:'Show more',
+empty:'No notifications yet.',guideBtn:'How to turn on capture',noMatch:'No results.',noChat:'No chats yet. Add undetected chat apps with +.',noMoney:'No +/− transactions yet. Add missing bank apps with +.',
+addApp:'Add app',chatApps:'Chat apps',moneyApps:'Finance apps',done:'Done',noApps:'No app has sent anything yet.',msgs:'messages',delete:'Delete',cancel:'Cancel',ok:'OK',askDel:'Delete this notification?',askDelConv:'Delete this whole conversation?',
+month:'This month',lastMonth:'Last month',d7:'7 days',d30:'30 days',custom:'Custom',from:'From',to:'To',income:'Money in',expense:'Money out',net:'Net',byApp:'By app',txns:'Transactions',unparsed:'notifications without a readable +/− amount',
+aiBtn:'On-device AI summary',aiWait:'Analyzing…',aiNo:'Apple Intelligence is not available here. The figures above are still complete.',aiNote:'AI comments can be wrong. The figures above are summed by the app.',
+total:'notifications',other:'Other',settings:'Settings',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',lang:'Language',keep:'Keep notifications for',w1:'1 week',m1:'1 month',m3:'3 months',forever:'Forever',askKeep:'Older notifications will be permanently deleted (archived ones are kept). Continue?',
+ava:'Profile picture',avaHint:'Tap the picture to choose one for this conversation',avaDel:'Remove',backup:'Backup',export:'Export JSON',import:'Import JSON',imported:'Added {n} notifications',badFile:'Invalid file',sheet:'Google Sheet (Apps Script)',url:'Web app URL (/exec)',token:'Token',push:'Push to Sheet',pull:'Pull from Sheet',autoSync:'Push when app opens',mask:'Mask OTP codes when pushing',pushed:'Pushed {n} new rows',needUrl:'Enter an https URL and token first',err:'Error: ',danger:'Data',demo:'Add sample data',wipe:'Delete all',askWipe:'Delete every notification on this device? This cannot be undone.',
+guide:['Open Shortcuts and create a new automation.','Choose “Notification” and pick the apps to keep.','Add the “Lưu thông báo” action from Bunny Assistant.','Fill each field with the variable of the same name from the notification (like Renotify): App, Title, Subtitle, Body, Date. The Bundle ID field also takes the App variable.','Run immediately, without asking first.'],guideNote:'Requires iOS 27. Only notifications after setup are saved.',
+badMap:'Some notifications were saved without title and message',badMapSub:'Usually the fields of the save action are not mapped to the right variables (App, Title, Subtitle, Body). Check the guide, then delete the broken ones.',
+icons:'Load app icons (sends app names to Apple)',
+delBroken:'Delete broken ones',askDelBroken:'Delete {n} broken notifications?',
+recapDesc:'Uses Apple on-device AI. Notification content never leaves this iPhone.',recap_today:'Recap today',recap_yesterday:'Recap yesterday',recap_d7:'Recap last 7 days',recap_d30:'Recap last 30 days',recap_all:'Recap everything',recap_custom:'Recap selected range',
+secShow:'Show',secHide:'Hide',setSynced:'Backed up to Sheet (notifications + settings)',setRestored:'settings restored',needScript:'Paste the new Code.gs into your Google Sheet and redeploy to back up settings',anyDay:'Any day',pickDay:'Pick dates',icTitle:'App icons',icHint:'If an icon cannot be fetched automatically, choose a picture.',icPick:'Choose',aiTxTitle:'AI transaction detection',aiTxOn:'On',aiTxOff:'Off',aiTxDesc:'Notifications from Finance apps that the rules below and the +/- detection cannot read are read by on-device Apple Intelligence to tell income from expense and get the amount. Nothing leaves your phone. Results are remembered. AI can be wrong, so regex rules always win.',aiTxReset:'Let AI re-read everything',aiTxResetOk:'Cleared remembered AI results',aiTxBusy:'AI is reading more notifications…',andTitle:'Android: notification access',andDesc:'Bunny Assistant reads your notifications directly. Grant Notification access, then choose which apps are saved (the gear in the left drawer, or the button below).',andPerm:'Grant notification access',andFilter:'Choose apps to save',andBattery:'Disable battery optimization',andOn:'Notification access granted.',andOff:'Not granted yet: no notifications are received.',seen:'Seen',finRules:'Transaction rules',finHint:'Add a regex (JavaScript) so the app can spot a transaction in a notification. The first group () (or a group named amount) is the amount. The first matching rule wins, otherwise the old +/- detection is used. Only applies to apps added to Finance.',finForm:'Add / edit rule',finName:'Rule name',finApp:'App name contains (empty = any app)',finRe:'Regex, e.g. amount\\s*([\\d.,]+)\\s*VND',finOut:'Expense',finIn:'Income',finAll:'Any app',finEdit:'Edit',finTest:'Test',finSave:'Save',finOK:'{n} notifications match',finNone:'No notification matches',finBad:'Invalid regex',finNeed:'Enter a regex',mergeTitle:'Merge conversations',mergeDesc:'Use this when an app splits one person into two conversations.',mergeBtn:'Merge',unmerge:'Split',mergeHint:'Pick the conversation to merge into. Messages from both will show together.',merged:'Merged',openApp:'Open app',askScheme:'Do not know how to open {app}. Enter its URL scheme, e.g. tg:// for Telegram:',openFail:'Could not open the app. Check the URL scheme.',trTitle:'Translate Chinese',trDesc:'Notifications with Chinese text are translated automatically and shown right below. Google: more accurate, the Chinese text is sent to Google. On-device AI: private, needs Apple Intelligence.',trGoogle:'Google',trAi:'On-device AI',trOff:'Off',trBox:'Translation',trWait:'Translating…',trFail:'Could not translate',
+recapNote:'AI can be wrong; the real figures are in the chart below.',rc_total:'{n} notifications from {a} apps.',rc_top:'Most: ',rc_chat:'{n} conversations, most active: ',rc_money:'In {in}, out {out} ({n} transactions).',aiTitle:'Apple Intelligence',ai_ready:'Ready. On-device AI summaries work here.',ai_off:'Supported but turned off. Enable it in Settings > Apple Intelligence & Siri.',ai_device:'This device does not support Apple Intelligence.',ai_downloading:'The AI model is still downloading. Try again later.',ai_os:'iOS below 26, no AI.',ai_nosdk:'This build has no AI because it was built with Xcode below 26. Rebuild with Xcode 26 or later.',ai_unknown:'Unknown.',ai_browser:'Can only be checked on iPhone.'}
+};
+
+/* ---------- trạng thái ---------- */
+let P = {theme:'auto', lang:'vi', keep:0, url:'', token:'', autoSync:false, mask:true, icons:true, cats:{}, avatars:{}, appIcons:{}, archive:[], merge:{}, schemes:{}, aiTx:'on', finRules:[{id:'vcb-card', name:'VCB - giao dịch thẻ', app:'VCB', kind:'out', re:'(?:sử dụng tại|su dung tai).*?số tiền\\s*([\\d.,]+)\\s*(?:VND|đ|₫)'}], trEngine:'google', synced:0};
+let finEdit = null, iconTarget = '';
+let items = [], tab = (() => { try { const t = localStorage.getItem('bunny.lasttab'); return ['feed','chat','money','stats','archive'].includes(t) ? t : 'feed'; } catch (e) { return 'feed'; } })(), q = '', appF = '', fR = null, limit = 150, mPeriod = 'month', sPeriod = 'all', from = '', to = '', open = null, aiText = '';
+const t = k => L[P.lang][k];
+const savePrefs = () => call('setPrefs', {json: JSON.stringify(P), retentionDays: P.keep});
+
+/* ---------- phân loại app ---------- */
+const CHAT = ['telegram','zalo','messenger','whatsapp','viber','line','discord','slack','signal','instagram','wechat','messages','tin nhắn','kakaotalk','skype','teams'];
+const MONEY = ['vietcombank','vcb digibank','vcb','mb bank','mbbank','techcombank','tpbank','vpbank','vpbank neo','acb','acb one','bidv','bidv smartbanking','vietinbank','vietinbank ipay','agribank','sacombank','sacombank pay','vib','myvib','msb','ocb','ocb omni','shb','hdbank','seabank','eximbank','lpbank','momo','zalopay','vnpay','viettel money','shopeepay','timo','cake','liobank','ubank','paypal','wise','shinhan','uob','hsbc'];
+const has = (name, list) => list.some(k => new RegExp('(^|[^\\p{L}\\p{N}])' + k + '($|[^\\p{L}\\p{N}])', 'u').test(name));
+function cat(app) {
+  if (P.cats[app]) return P.cats[app];
+  const n = app.toLowerCase();
+  return has(n, MONEY) || /bank|ngân hàng/.test(n) ? 'money' : has(n, CHAT) ? 'chat' : 'none';
+}
+
+/* ---------- số tiền: chỉ nhận số có dấu + hoặc - ---------- */
+function ruleAmount(r, text, app) {
+  if (r.app && !String(app || '').toLowerCase().includes(String(r.app).toLowerCase())) return null;
+  let re; try { re = new RegExp(r.re, 'ius'); } catch (e) { return null; }
+  const m = re.exec(nz(text)); if (!m) return null;
+  const v = Number(String((m.groups && m.groups.amount) || m[1] || '').replace(/[^\d]/g, ''));
+  return v ? (r.kind === 'in' ? v : -v) : null;
+}
+function money(text, app) {
+  for (const r of P.finRules || []) { const v = ruleAmount(r, text, app); if (v !== null) return v; }   // quy tắc tự thêm đi trước
+  // Kiểu 1: dấu rồi số rồi đơn vị, ví dụ "-350,000VND", "+1.250.000đ"
+  const reA = /(^|[^\d\p{L}])([+\-−])\s?(\d{1,3}(?:([.,])\d{3})(?:\4\d{3})*|\d+)(?:[.,]\d{1,2}(?!\d))?\s?(vnđ|vnd|đ|₫|d(?![\p{L}]))?/giu;
+  // Kiểu 2: dấu rồi đơn vị rồi số, ví dụ Techcombank "- VND 20,000", "+ VND 1,250,000"
+  const reB = /(^|[^\d\p{L}])([+\-−])\s?(?:vnđ|vnd|₫|đ)\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?:[.,]\d{1,2}(?!\d))?/giu;
+  const found = [];
+  for (const m of text.matchAll(reA)) {
+    if (!m[5] && !m[4]) continue;           // phải có đơn vị tiền hoặc dấu phân cách hàng nghìn
+    const v = Number(m[3].replace(/[.,]/g, ''));
+    if (v) found.push([m.index, m[2] === '+' ? v : -v]);
+  }
+  for (const m of text.matchAll(reB)) {
+    const v = Number(m[3].replace(/[.,]/g, ''));
+    if (v) found.push([m.index, m[2] === '+' ? v : -v]);
+  }
+  if (!found.length) return null;
+  found.sort((x, y) => x[0] - y[0]);        // lấy khoản xuất hiện đầu tiên trong thông báo
+  return found[0][1];
+}
+const fmt = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('vi-VN') + 'đ';
+
+/* ---------- tiện ích hiển thị ---------- */
+const hue = s => [...s].reduce((h,c) => (h*31 + c.codePointAt(0)) % 360, 7);
+const color = s => `hsl(${hue(s)} 55% 50%)`;
+const letter = s => esc([...(String(s).trim() || '?')][0].toUpperCase());
+const nz = x => String(x ?? '').normalize('NFC').replace(/[\u200b-\u200f\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim();   // cùng 1 tên nhưng khác dạng Unicode / ký tự ẩn thì vẫn là 1 hội thoại
+const bundleOf = new Map();   // tên app -> Bundle ID
+const icons = new Map();   // tên app -> data URI, '' nếu không tìm được
+const iconQ = new Set();
+const appAva = app => { const src = (P.appIcons || {})[app] || (P.icons && icons.get(app)); return `<div class="ava ${src ? 'ic' : ''}" data-ic="${esc(app)}" style="background:${color(app)}">${src ? `<img src="${src}" alt="">` : letter(app)}</div>`; };
+const avaOf = (app, name) => {
+  const a = P.avatars || {}, k = JSON.stringify([app, name]);
+  if (a[k]) return a[k];
+  for (const key in a) { try { const [x, y] = JSON.parse(key); if (nz(x) === app && nz(y) === name) return a[key]; } catch (e) {} }   // ảnh đã đặt từ trước khi chuẩn hoá khoá
+  return '';
+};
+const personAva = (name, app) => {
+  const src = avaOf(app, name);
+  return `<div class="avw"><div class="ava ${src ? 'ic' : ''}" style="background:${color(app + name)}">${src ? `<img src="${src}" alt="">` : letter(name)}</div>${appAva(app).replace('class="ava', 'class="ava badge')}</div>`;
+};
+const hm = ts => new Date(ts).toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'});
+function dayLabel(ts) {
+  const d = new Date(ts), n = new Date(); const y = new Date(n); y.setDate(n.getDate()-1);
+  if (d.toDateString() === n.toDateString()) return t('today');
+  if (d.toDateString() === y.toDateString()) return t('yesterday');
+  return d.toLocaleDateString(P.lang === 'vi' ? 'vi-VN' : 'en-GB');
+}
+const when = ts => dayLabel(ts) === t('today') ? hm(ts) : dayLabel(ts) + ' ' + hm(ts);
+const apps = () => { const c = {}; items.forEach(i => c[i.app] = (c[i.app]||0)+1); return Object.entries(c).sort((a,b) => b[1]-a[1]); };
+const icon = d => `<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
+const I = {
+  archive:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>', feed:'<path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/>', chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>', money:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>', stats:'<path d="M11 3a9 9 0 1 0 10 10H11zM15 3v6h6a7 7 0 0 0-6-6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', back:'<path d="M15 5l-7 7 7 7"/>', trash:'<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/>', gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'
+};
+function toast(msg) { const e = $('#toast'); e.textContent = msg; e.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => e.hidden = true, 3000); }
+
+function paintIcon(app, src) {
+  for (const el of document.querySelectorAll('[data-ic]')) if (el.dataset.ic === app) { el.classList.add('ic'); el.innerHTML = `<img src="${src}" alt="">`; }
+}
+function hydrateIcons() {
+  if (!P.icons) return;
+  for (const el of document.querySelectorAll('[data-ic]')) {
+    const app = el.dataset.ic;
+    if (!app || app.length > 40 || icons.has(app) || iconQ.has(app) || (P.appIcons || {})[app]) continue;
+    iconQ.add(app);
+    call('icon', {name: app, bundle: bundleOf.get(app) || ''}).then(src => { icons.set(app, src || ''); iconQ.delete(app); if (src) paintIcon(app, src); }).catch(() => iconQ.delete(app));
+  }
+}
+let hydrateTimer;
+new MutationObserver(() => { clearTimeout(hydrateTimer); hydrateTimer = setTimeout(hydrateIcons, 30); }).observe(document.body, {childList:true, subtree:true});
+async function fillAi() {
+  let r = 'unknown'; try { r = await call('aiStatus'); } catch (e) {}
+  const el = $('#aistat'); if (el) el.textContent = t('ai_' + r) || t('ai_unknown');
+}
+
+/* Hộp thoại tự vẽ: WKWebView không hiện hộp thoại mặc định của web */
+function dialog(msg, danger) {
+  return new Promise(res => {
+    const m = $('#mask');
+    m.innerHTML = `<div class="glass dialog"><p>${esc(msg)}</p><div class="actions"><button class="btn" data-r="0">${t('cancel')}</button><button class="btn ${danger?'danger':'pri'}" data-r="1">${danger?t('delete'):t('ok')}</button></div></div>`;
+    m.hidden = false;
+    m.onclick = e => { const b = e.target.closest('[data-r]'); if (!b && e.target !== m) return; m.hidden = true; res(b?.dataset.r === '1'); };
+  });
+}
+
+/* ---------- 4 tab ---------- */
+const head = (title, btn='') => `<header><h1>${title}</h1>${btn}</header>`;
+const emptyBox = (msg, extra='') => `<div class="glass empty"><p>${msg}</p>${extra}</div>`;
+const chips = (list, cur, act) => `<div class="chips">${list.map(([v,l]) => `<button class="chip ${v===cur?'on':''}" data-a="${act}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+
+/* ---------- dịch tự động thông báo có chữ Hán ---------- */
+const HAN = /[\u3400-\u9fff]/;
+const zhText = i => [i.title, i.sub, i.body].filter(Boolean).join('\n');
+const isZh = i => HAN.test(zhText(i));
+const trOn = () => (P.trEngine || 'google') !== 'off';
+const TRK = 'bunny.tr';
+let trCache = (() => { try { return JSON.parse(localStorage.getItem(TRK) || '{}'); } catch (e) { return {}; } })();
+const trKey = i => i.id + '|' + (P.lang === 'en' ? 'en' : 'vi');
+function trSave() {
+  const ks = Object.keys(trCache);
+  if (ks.length > 400) for (const k of ks.slice(0, ks.length - 400)) delete trCache[k];
+  try { localStorage.setItem(TRK, JSON.stringify(trCache)); } catch (e) {}
+}
+const trBusy = new Map();
+function translateItem(i) {
+  const k = trKey(i);
+  if (trCache[k]) return Promise.resolve(trCache[k]);
+  if (trBusy.has(k)) return trBusy.get(k);
+  const p = (async () => {
+    const out = String(await call('translate', {text: zhText(i), target: P.lang === 'en' ? 'en' : 'vi', engine: window.__android ? 'google' : (P.trEngine || 'google')})).trim();
+    if (!out) throw new Error('empty');
+    trCache[k] = out; trSave(); return out;
+  })().finally(() => trBusy.delete(k));
+  trBusy.set(k, p); return p;
+}
+const trLine = i => trOn() && isZh(i) ? `<div class="trl" data-tr="${esc(i.id)}">${esc(trCache[trKey(i)] || '')}</div>` : '';
+const trBox = i => trOn() && isZh(i) ? `<div class="trbox"><div class="small">${t('trBox')}</div><div class="trl" data-tr="${esc(i.id)}" data-wait="${t('trWait')}" data-fail="${t('trFail')}">${esc(trCache[trKey(i)] || '')}</div></div>` : '';
+let trQ = [], trRun = false, trFails = 0, trFailAt = 0, trTimer = 0;
+const trFind = id => items.find(x => x.id === id) || (P.archive || []).find(x => x.id === id);
+function trScan() {
+  if (!trOn()) return;
+  if (Date.now() - trFailAt > 30000) trFails = 0;
+  const first = [...document.querySelectorAll('.trbox .trl:empty')].map(e => e.dataset.tr);
+  const rest = [...document.querySelectorAll('.trl:empty')].map(e => e.dataset.tr);
+  trQ = [...new Set([...first, ...trQ, ...rest])].slice(0, 80);
+  trPump();
+}
+async function trPump() {
+  if (trRun) return;
+  trRun = true;
+  while (trQ.length && trFails < 4) {
+    const id = trQ.shift(), i = trFind(id);
+    if (!i) continue;
+    const sel = `.trl[data-tr="${CSS.escape(id)}"]`;
+    try {
+      const out = await translateItem(i);
+      document.querySelectorAll(sel).forEach(el => { el.textContent = out; });
+      trFails = 0;
+    } catch (e) {
+      trFails++; trFailAt = Date.now();
+      document.querySelectorAll('.trbox ' + sel).forEach(el => { el.dataset.err = '1'; });
+    }
+  }
+  trRun = false;
+}
+new MutationObserver(() => { clearTimeout(trTimer); trTimer = setTimeout(trScan, 250); }).observe(document.documentElement, {childList: true, subtree: true});
+
+/* ---------- mở app đã gửi thông báo (iOS không cho mở thẳng 1 thông báo, chỉ mở được app qua URL scheme) ---------- */
+const BUNDLE_SCHEMES = {'org.telegram.Telegram-iOS':'tg://','com.vng.zingalo':'zalo://','com.microsoft.Office.Outlook':'ms-outlook://','com.google.Gmail':'googlegmail://','com.facebook.Messenger':'fb-messenger://','com.facebook.Facebook':'fb://','net.whatsapp.WhatsApp':'whatsapp://','com.apple.MobileSMS':'sms://','com.apple.mobilemail':'message://','com.burbn.instagram':'instagram://'};
+const NAME_SCHEMES = {telegram:'tg://', zalo:'zalo://', outlook:'ms-outlook://', gmail:'googlegmail://', messenger:'fb-messenger://', facebook:'fb://', whatsapp:'whatsapp://', viber:'viber://', line:'line://', instagram:'instagram://', shopee:'shopee://', lazada:'lazada://', grab:'grab://', momo:'momo://', zalopay:'zalopay://', slack:'slack://', discord:'discord://', signal:'sgnl://', wechat:'weixin://', 'tin nhắn':'sms://', messages:'sms://', mail:'message://', 'thư':'message://'};
+function schemeFor(app) {
+  const c = (P.schemes || {})[app]; if (c) return c;
+  const b = bundleOf.get(app); if (b && BUNDLE_SCHEMES[b]) return BUNDLE_SCHEMES[b];
+  const n = String(app).toLowerCase();
+  for (const k in NAME_SCHEMES) if (n.includes(k)) return NAME_SCHEMES[k];
+  return '';
+}
+async function openApp(app) {
+  if (window.__android) {   // Android: mở thẳng app bằng tên gói (bundle) nếu biết
+    const b = bundleOf.get(app);
+    if (b) { try { if (await call('openURL', {url: 'pkg:' + b})) return; } catch (e) {} }
+  }
+  let url = schemeFor(app), entered = false;
+  if (!url) {
+    const v = prompt(t('askScheme').replace('{app}', app), '');
+    if (!v || !v.trim()) return;
+    url = v.trim(); entered = true;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(url)) url += '://';
+  }
+  try {
+    const ok = await call('openURL', {url});
+    if (!ok) { toast(t('openFail')); return; }
+    if (entered) { (P.schemes ||= {})[app] = url; await savePrefs(); }
+  } catch (e) { toast(t('openFail')); }
+}
+
+/* mốc "lần cuối truy cập" = lúc rời app (hoặc chuyển sang app nhỏ khác) */
+const LV = 'bunny.lastVisit';
+let seenAt = (() => { try { return Number(localStorage.getItem(LV) || 0); } catch (e) { return 0; } })();
+const markLeave = () => { try { localStorage.setItem(LV, String(Date.now())); } catch (e) {} };
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') markLeave();
+  else { try { seenAt = Number(localStorage.getItem(LV) || 0); } catch (e) {} if (typeof ready !== 'undefined' && ready) render(); }
+});
+addEventListener('pagehide', markLeave);
+const archiveItems = () => [...(P.archive || [])].sort((a, b) => b.ts - a.ts);
+function feedList() {
+  const s = q.trim().toLowerCase(), arc = tab === 'archive';
+  let src = arc ? archiveItems() : items;
+  if (!arc && fR) { const [ra, rb] = fR.p === 'custom' ? [fR.a, fR.b] : range(fR.p); src = src.filter(i => i.ts >= ra && i.ts < rb); }
+  const af = arc && !src.some(i => i.app === appF) ? '' : appF;
+  const list = src.filter(i => (!af || i.app === af) && (!s || `${i.app} ${i.title} ${i.sub} ${i.body}`.toLowerCase().includes(s)));
+  if (!list.length) return src.length ? emptyBox(t('noMatch')) : arc ? emptyBox(t('noArchive')) : emptyBox(t('empty'), `<button class="btn" data-a="settings">${t('guideBtn')}</button>`);
+  const groups = [], marker = !arc && seenAt > 0;
+  let sawOld = false;
+  for (const i of list) {
+    const old = marker && i.ts <= seenAt;
+    if (old && !sawOld) { sawOld = true; if (groups.length) groups.push({divider: true}); }   // chỉ vẽ vạch khi phía trên có thông báo mới
+    const day = dayLabel(i.ts), g = groups[groups.length-1];
+    if (g && !g.divider && g.app === i.app && g.day === day) g.list.push(i); else groups.push({app:i.app, day, list:[i]});
+  }
+  let last = '';
+  return groups.slice(0, limit).map(g => {
+    if (g.divider) return `<div class="seen"><span>${t('seen')}</span></div>`;
+    const d = g.day !== last ? `<div class="day">${g.day}</div>` : ''; last = g.day;
+    return d + `<div class="glass card"><div class="apphead" data-a="openapp" data-v="${esc(g.app)}" role="button">${appAva(g.app)}<span class="grow cut">${esc(g.app)}${marker && g.list[0].ts > seenAt ? '<i class="ndot"></i>' : ''}</span><span class="small">${g.list.length > 1 ? g.list.length : ''}</span></div>${g.list.map(i =>
+      `<div class="item" data-a="item" data-arc="${arc ? 1 : 0}" data-v="${i.id}"><div class="top"><b>${esc(i.title)}</b><span class="small">${hm(i.ts)}</span></div>${i.sub?`<div><b>${esc(i.sub)}</b></div>`:''}<div class="text clamp">${esc(i.body)}</div>${trLine(i)}</div>`).join('')}</div>`;
+  }).join('') + (groups.length > limit ? `<div class="time"><button class="btn" data-a="more">${t('more')}</button></div>` : '');
+}
+function viewArchive() {
+  const as = [...new Set((P.archive || []).map(i => i.app))];
+  return head(t('t_archive')) + `<input id="q" class="field" type="search" placeholder="${t('search')}" value="${esc(q)}">` +
+    chips([['', t('all')], ...as.map(a => [a, a])], as.includes(appF) ? appF : '', 'app') + `<div id="list">${feedList()}</div>`;
+}
+const ymd = ts => { if (!ts || ts === Infinity) return ''; const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const dateChips = () => chips([['', t('anyDay')], ['today', t('today')], ['yesterday', t('yesterday')], ['d7', t('d7')], ['d30', t('d30')], ...(fR && !['today','yesterday','d7','d30','custom'].includes(fR.p) ? [[fR.p, t(fR.p)]] : []), ['custom', t('pickDay')]], fR ? fR.p : '', 'fper') +
+  (fR && fR.p === 'custom' ? `<div class="row" style="gap:8px;margin:6px 0"><input id="fFrom" type="date" class="field" value="${ymd(fR.a)}"><input id="fTo" type="date" class="field" value="${ymd(fR.b === Infinity ? 0 : fR.b - 1)}"></div>` : '');
+function viewFeed() {
+  const broken = items.filter(i => !i.title && !i.sub && !i.body);
+  const note = broken.length && Math.max(...broken.map(i => i.ts)) > (P.noteSkip || 0) ? `<div class="note"><div style="display:flex;gap:8px;align-items:flex-start"><b class="grow">${t('badMap')}</b><button class="round" style="width:28px;height:28px;flex:none" data-a="noteClose" aria-label="${t('done')}">${icon(I.x)}</button></div><p class="small" style="margin-top:4px">${t('badMapSub')}</p><div class="seg" style="margin-top:10px"><button class="btn danger" data-a="delBroken">${t('delBroken')} (${broken.length})</button><button class="btn" data-a="settings">${t('guideBtn')}</button></div></div>` : '';
+  return head(t('t_feed')) + note + `<input id="q" class="field" type="search" placeholder="${t('search')}" value="${esc(q)}">` +
+    chips([['', t('all')], ...apps().map(([a]) => [a,a])], appF, 'app') +
+    dateChips() +
+    `<div id="list">${feedList()}</div>`;
+}
+
+function conversations() {
+  const map = new Map();
+  for (const i of items) {
+    if (cat(i.app) !== 'chat') continue;
+    const k0 = JSON.stringify([nz(i.app), nz(i.title) || nz(i.app)]), k = (P.merge || {})[k0] || k0;
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(i);
+  }
+  return map;
+}
+function viewChat() {
+  const rows = [...conversations()].map(([k, l]) => { const [app, name] = JSON.parse(k), i = l[0];
+    return `<div class="glass card" data-a="conv" data-v="${esc(k)}"><div class="row">${personAva(name, app)}<div class="grow"><div class="top"><b>${esc(name)}</b><span class="small">${when(i.ts)}</span></div><div class="text" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((i.sub ? i.sub+': ' : '') + i.body)}</div><div class="small">${esc(app)} · ${l.length} ${t('msgs')}</div></div></div></div>`; }).join('');
+  return head(t('t_chat'), `<button class="glass round" data-a="pick" data-v="chat" aria-label="${t('addApp')}">${icon(I.plus)}</button>`) + (rows || emptyBox(t('noChat'), `<button class="btn" data-a="pick" data-v="chat">${t('addApp')}</button>`));
+}
+
+function range(p) {
+  const n = new Date(), day0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  const back = d => { const x = new Date(day0); x.setDate(x.getDate()-d); return +x; };
+  if (p === 'today') return [+day0, Infinity];
+  if (p === 'yesterday') return [back(1), +day0];
+  if (p === 'd7') return [back(6), Infinity];
+  if (p === 'd30') return [back(29), Infinity];
+  if (p === 'month') return [+new Date(n.getFullYear(), n.getMonth(), 1), Infinity];
+  if (p === 'lastMonth') return [+new Date(n.getFullYear(), n.getMonth()-1, 1), +new Date(n.getFullYear(), n.getMonth(), 1)];
+  if (p === 'custom') return [from ? +new Date(from+'T00:00:00') : 0, to ? +new Date(to+'T23:59:59.999') : Infinity];
+  return [0, Infinity];
+}
+const inRange = p => { const [a,b] = range(p); return items.filter(i => i.ts >= a && i.ts < b); };
+/* ---------- Apple Intelligence nhận giao dịch thu/chi khi quy tắc và regex đều không nhận ra ---------- */
+const AITX = 'bunny.aitx2';   // đổi tên so với bản cũ để bỏ các kết quả AI đã nhớ sai (quảng cáo bị tính thành giao dịch)
+try { localStorage.removeItem('bunny.aitx'); } catch (e) {}
+const AITX_SYS = [
+  'Bạn lọc thông báo ngân hàng / ví điện tử. Chỉ trả lời đúng một dòng JSON, không giải thích: {"loai":"thu"|"chi"|"khong","so_tien":số nguyên VND}.',
+  'CHỈ trả "thu" hoặc "chi" khi thông báo xác nhận tiền ĐÃ thực sự vào hoặc ra khỏi tài khoản / thẻ của người dùng (thường có số dư, số tài khoản hoặc số thẻ, mã giao dịch, động từ quá khứ như "đã nhận", "đã chuyển", "sử dụng tại").',
+  'Mọi trường hợp khác trả "khong": quảng cáo, khuyến mãi, ưu đãi, cashback, hoàn tiền tối đa, voucher, xu / điểm thưởng, quà tặng, lãi suất, mời mở thẻ / đăng ký / tải app, mã giới thiệu, nhắc thanh toán, mã OTP, đăng nhập, chỉ báo số dư.',
+  'Lời hứa hoặc điều kiện ("nhận ngay", "nhận được", "khi", "nếu", "tới", "đến", "lên đến", "tối đa", "từ ... trở lên", "chỉ còn hôm nay") KHÔNG phải giao dịch.',
+  'so_tien là số tiền của chính giao dịch, KHÔNG phải số dư còn lại; bỏ dấu phân cách (1,904,295 VND là 1904295).',
+  'Ví dụ:',
+  '"Nhận ngay 10.000đ tương đương 10.000 Starpoint khi thanh toán hóa đơn từ 100K" => {"loai":"khong","so_tien":0}',
+  '"Chỉ còn hôm nay nhận lãi 8.3%/năm cho khoản <200 triệu VND" => {"loai":"khong","so_tien":0}',
+  '"Nhận 100.000 Shopee Xu và voucher đến 1 triệu khi tải ShopeePay" => {"loai":"khong","so_tien":0}',
+  '"Cashback 10% TỚI 500k/tháng khi mua sắm online" => {"loai":"khong","so_tien":0}',
+  '"TK 0123 +2,500,000 VND lúc 10:20. SD 5,000,000 VND" => {"loai":"thu","so_tien":2500000}',
+  '"Thẻ VISA 4524...7922 sử dụng tại GRAB số tiền 85,000 VND" => {"loai":"chi","so_tien":85000}',
+  '"Bạn đã chuyển khoản 500,000 VND cho NGUYEN VAN A" => {"loai":"chi","so_tien":500000}',
+].join('\n');
+// Dấu hiệu chắc chắn của thông báo giao dịch thật. Không có thì không cần hỏi AI, và AI nói là giao dịch mà không có dấu hiệu này thì bỏ.
+const TX_MARK = /(số dư|\bsd\b|ghi nợ|ghi có|biến động|đã (nhận|chuyển|thanh toán|rút|nạp|trừ|ghi)|thanh toán thành công|chuyển (khoản )?thành công|giao dịch thành công|(sử dụng|chi tiêu|thanh toán) (tại|qua)|\bgd\s*:|\btk\s*[\dx*.]{3,}|tài khoản\s*[\dx*.]{4,}|thẻ[^.\n]{0,30}[\dx*.]{4,}|mã (gd|giao dịch)|\bnd\s*:|nội dung\s*:)/iu;
+let aiTxCache = (() => { try { return JSON.parse(localStorage.getItem(AITX) || '{}'); } catch (e) { return {}; } })();
+const aiTxOn = () => !window.__android && (P.aiTx || 'on') !== 'off';
+const aiTxTried = new Set();
+let aiTxQ = [], aiTxRun = false, aiTxFails = 0, aiTxFailAt = 0, aiTxTimer = 0;
+function aiTxSave() {
+  const ks = Object.keys(aiTxCache);
+  if (ks.length > 2000) for (const k of ks.slice(0, ks.length - 2000)) delete aiTxCache[k];
+  try { localStorage.setItem(AITX, JSON.stringify(aiTxCache)); } catch (e) {}
+}
+// null = AI trả lời không đọc được; 0 = không phải giao dịch; dương = thu; âm = chi
+function parseAiTx(text) {
+  const m = /\{[\s\S]*?\}/.exec(String(text || '')); if (!m) return null;
+  let o; try { o = JSON.parse(m[0]); } catch (e) { return null; }
+  const kind = String(o.loai || '').toLowerCase().trim(), amt = Math.round(Number(String(o.so_tien ?? '').replace(/[^\d]/g, '')));
+  if (kind === 'khong') return 0;
+  if (!amt) return kind === 'thu' || kind === 'chi' ? null : 0;
+  return kind === 'thu' ? amt : kind === 'chi' ? -amt : null;
+}
+function aiTxAsk(i) {
+  if (aiTxQ.length < 120 && !aiTxQ.includes(i.id)) aiTxQ.push(i.id);
+  clearTimeout(aiTxTimer); aiTxTimer = setTimeout(aiTxPump, 400);
+}
+async function aiTxPump() {
+  if (aiTxRun || !aiTxOn()) return;
+  if (Date.now() - aiTxFailAt > 60000) aiTxFails = 0;
+  aiTxRun = true; let did = 0;
+  while (aiTxQ.length && aiTxFails < 3 && aiTxOn()) {
+    const id = aiTxQ.shift(), i = items.find(x => x.id === id);
+    if (!i || aiTxCache[id] !== undefined) continue;
+    const full = nz(`${i.title || ''} ${i.sub || ''} ${i.body || ''}`);
+    if (!TX_MARK.test(full)) { aiTxCache[id] = 0; did++; continue; }   // không có dấu hiệu giao dịch thật (quảng cáo, nhắc nhở...): bỏ qua, khỏi tốn AI
+    try {
+      const r = await call('ai', {system: AITX_SYS, prompt: `${i.app}\n${i.title || ''}\n${i.sub || ''}\n${i.body || ''}`.slice(0, 700)});
+      if (!r.ok) throw new Error('ai');
+      const v = parseAiTx(r.text);
+      if (v !== null) { aiTxCache[id] = v; did++; }
+      aiTxFails = 0;
+    } catch (e) { aiTxFails++; aiTxFailAt = Date.now(); }
+    if (did && did % 5 === 0) aiTxSave();
+  }
+  aiTxSave(); aiTxRun = false;
+  if (did && tab === 'money') render();
+}
+function finance(p = mPeriod) {
+  const tx = [], by = {}; let inc = 0, exp = 0, skipped = 0;
+  for (const i of inRange(p)) {
+    if (cat(i.app) !== 'money') continue;
+    let v = money(`${i.title} ${i.sub} ${i.body}`, i.app);
+    if (v === null && aiTxOn()) {   // quy tắc và regex không nhận ra thì nhờ AI trên máy, kết quả được nhớ lại
+      const c = aiTxCache[i.id];
+      if (c === undefined) { if (!aiTxTried.has(i.id)) { aiTxTried.add(i.id); aiTxAsk(i); } }
+      else if (c) v = c;
+    }
+    if (v === null) { skipped++; continue; }
+    tx.push({...i, v}); const b = by[i.app] ||= {inc:0, exp:0};
+    if (v > 0) { inc += v; b.inc += v; } else { exp -= v; b.exp -= v; }
+  }
+  return {tx, by, inc, exp, skipped};
+}
+function viewMoney() {
+  const f = finance();
+  let h = head(t('t_money'), `<div style="display:flex;gap:8px"><button class="glass round" data-a="pick" data-v="money" aria-label="${t('addApp')}">${icon(I.plus)}</button><button class="glass round" data-a="finrules" aria-label="${t('finRules')}">${icon(I.gear)}</button></div>`) +
+    chips([['month',t('month')],['lastMonth',t('lastMonth')],['d7',t('d7')],['all',t('all')]], mPeriod, 'mp') +
+    (aiTxOn() && (aiTxRun || aiTxQ.length) ? `<p class="small time">✦ ${t('aiTxBusy')}</p>` : '');
+  if (!f.tx.length) return h + emptyBox(t('noMoney'), `<button class="btn" data-a="pick" data-v="money">${t('addApp')}</button>`) + (f.skipped ? `<p class="small time">${f.skipped} ${t('unparsed')}</p>` : '');
+  h += `<div class="sums"><div class="glass"><span class="small">${t('income')}</span><strong class="in">${fmt(f.inc)}</strong></div><div class="glass"><span class="small">${t('expense')}</span><strong class="out">${fmt(-f.exp)}</strong></div><div class="glass wide"><span class="small">${t('net')}</span><strong>${fmt(f.inc-f.exp)}</strong></div></div>`;
+  h += `<div class="time"><button class="btn" data-a="ai">✦ ${t('aiBtn')}</button></div>` + (aiText ? `<div class="glass group"><div class="text">${esc(aiText)}</div><div class="small">${t('aiNote')}</div></div>` : '');
+  h += `<div class="day">${t('byApp')}</div><div class="glass card">${Object.entries(f.by).map(([a,b]) => `<div class="row">${appAva(a)}<div class="grow"><b>${esc(a)}</b><div><span class="in">${fmt(b.inc)}</span> · <span class="out">${fmt(-b.exp)}</span></div></div></div>`).join('')}</div>`;
+  h += `<div class="day">${t('txns')} (${f.tx.length})</div><div class="glass card">${f.tx.slice(0,200).map(i => `<div class="row" data-a="item" data-v="${i.id}">${appAva(i.app)}<div class="grow"><div class="top"><b class="${i.v>0?'in':'out'}">${fmt(i.v)}</b><span class="small">${when(i.ts)}</span></div><div class="text clamp small">${esc(i.body || i.title)}</div></div></div>`).join('')}</div>`;
+  return h + (f.skipped ? `<p class="small time">${f.skipped} ${t('unparsed')}</p>` : '');
+}
+
+const IS_ANDROID = !!window.__android;   // trên Android chưa có Apple Intelligence: Recap AI và AI nhận giao dịch tạm ẩn
+const androidGroup = () => `<div class="glass group"><h3>${t('andTitle')}</h3><div class="small">${t('andDesc')}</div><div id="andstat" class="small"></div><button class="btn pri" data-a="listener">${t('andPerm')}</button><button class="btn" data-a="filterapps">${t('andFilter')}</button><button class="btn" data-a="battery">${t('andBattery')}</button></div>`;
+async function fillAnd() {
+  const el = $('#andstat'); if (!el) return;
+  let on = false; try { on = await call('listenerEnabled'); } catch (e) {}
+  el.textContent = on ? t('andOn') : t('andOff');
+}
+let recapText = '', recapAi = false;
+function recapCard() {
+  if (IS_ANDROID) return '';
+  return `<div class="glass group" style="margin-top:12px"><b>✦ Recap AI</b><div class="small">${t('recapDesc')}</div><button class="btn" style="color:var(--accent)" data-a="recap">${t('recap_' + sPeriod)}</button>${recapText ? `<div class="text">${esc(recapText)}</div>` : ''}${recapAi ? `<div class="small">${t('recapNote')}</div>` : ''}</div>`;
+}
+// Tóm tắt dạng gọn gửi cho AI trên máy (model có cửa sổ ngữ cảnh nhỏ), đã che mã OTP
+function digest(list, budget) {
+  const f = finance(sPeriod), byApp = {};
+  list.forEach(i => byApp[i.app] = (byApp[i.app] || 0) + 1);
+  let out = `${list.length} thông báo. Theo app: ` + Object.entries(byApp).sort((a,b) => b[1]-a[1]).slice(0,8).map(([a,n]) => `${a} ${n}`).join(', ') + '.\n';
+  if (f.tx.length) out += `Thu ${f.inc} VND, chi ${f.exp} VND.\n`;
+  for (const raw of list) {
+    const i = maskOtp(raw), d = new Date(i.ts).toLocaleDateString('vi-VN', {day:'2-digit', month:'2-digit'});
+    const line = `${d} ${hm(i.ts)} ${i.app} | ${i.title} ${i.sub} | ${i.body}`.replace(/\s+/g, ' ').slice(0, 110) + '\n';
+    if (out.length + line.length > budget) break;
+    out += line;
+  }
+  return out;
+}
+// Tóm tắt bằng số liệu, dùng khi AI chưa dùng được
+function localRecap(list) {
+  const byApp = {}; list.forEach(i => byApp[i.app] = (byApp[i.app] || 0) + 1);
+  const top = Object.entries(byApp).sort((a,b) => b[1]-a[1]).slice(0,4).map(([a,n]) => `${a} (${n})`).join(', ');
+  const conv = new Map();
+  for (const i of list) if (cat(i.app) === 'chat') { const k = `${i.title || i.app} · ${i.app}`; conv.set(k, (conv.get(k) || 0) + 1); }
+  const topConv = [...conv].sort((a,b) => b[1]-a[1]).slice(0,3).map(([k,n]) => `${k} (${n})`).join(', ');
+  const f = finance(sPeriod);
+  const lines = [t('rc_total').replace('{n}', list.length).replace('{a}', Object.keys(byApp).length), t('rc_top') + top];
+  if (conv.size) lines.push(t('rc_chat').replace('{n}', conv.size) + topConv);
+  if (f.tx.length) lines.push(t('rc_money').replace('{in}', () => fmt(f.inc)).replace('{out}', () => fmt(-f.exp)).replace('{n}', f.tx.length));
+  return lines.join('\n');
+}
+function viewStats() {
+  const list = inRange(sPeriod), c = {};
+  list.forEach(i => c[i.app] = (c[i.app]||0)+1);
+  let rows = Object.entries(c).sort((a,b) => b[1]-a[1]);
+  const merged = rows.length > 8;   // dòng cuối là "Khác" gộp nhiều app, không lọc được
+  if (merged) rows = [...rows.slice(0,7), [t('other'), rows.slice(7).reduce((s,r) => s+r[1], 0)]];
+  const palette = ['#3b7d77','#e8743c','#3a78d8','#8b5cd6','#d6486a','#d9a62e','#45a86b','#8a7a70'];
+  let h = head(t('t_stats'), `<button class="glass round" data-a="settings" aria-label="${t('settings')}">${icon(I.gear)}</button>`) +
+    chips([['today',t('today')],['yesterday',t('yesterday')],['d7',t('d7')],['d30',t('d30')],['all',t('all')],['custom',t('custom')]], sPeriod, 'sp');
+  if (sPeriod === 'custom') h += `<div class="sums"><label class="small">${t('from')}<input class="field" type="date" id="from" value="${from}"></label><label class="small">${t('to')}<input class="field" type="date" id="to" value="${to}"></label></div>`;
+  if (!list.length) return h + emptyBox(t('noMatch'));
+  h += recapCard();
+  let off = 25;   // donut: chu vi = 100
+  const arcs = rows.map(([,n], k) => { const p = n/list.length*100; const s = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${palette[k]}" stroke-width="7" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"/>`; off -= p; return s; }).join('');
+  h += `<div class="glass card" style="padding:14px"><svg class="pie" viewBox="0 0 42 42">${arcs}<text x="21" y="21.5" text-anchor="middle" font-size="6" font-weight="700" fill="currentColor">${list.length}</text><text x="21" y="26" text-anchor="middle" font-size="2.6" fill="currentColor">${t('total')}</text></svg></div>`;
+  return h + `<div class="glass card">${rows.map(([a,n],k) => `<div class="row"${merged && k === rows.length-1 ? '' : ` data-a="statapp" data-v="${esc(a)}" role="button" style="cursor:pointer"`}>${merged && k === rows.length-1 ? `<span class="dot" style="background:${palette[k]}"></span>` : `<span class="lgi" style="box-shadow:0 0 0 2px ${palette[k]}">${appAva(a)}</span>`}<b class="grow">${esc(a)}</b><span>${n}</span><span class="small" style="width:44px;text-align:right">${Math.round(n/list.length*100)}%</span></div>`).join('')}</div>`;
+}
+
+/* ---------- màn hình phụ ---------- */
+const bar = (title, right='<span class="round"></span>') => `<div class="bar"><button class="glass round" data-a="close" aria-label="back">${icon(I.back)}</button><h2>${esc(title)}</h2>${right}</div>`;
+function renderSheet(keep) {
+  const s = $('#sheet'); if (!open) { s.hidden = true; return; }
+  const top = s.scrollTop; let h = '';
+  if (open.type === 'conv') {
+    const l = conversations().get(open.key);
+    if (!l) { open = null; s.hidden = true; return; }
+    const [app, name] = JSON.parse(open.key);
+    h = bar(name, `<button class="glass round" data-a="delconv" aria-label="${t('delete')}">${icon(I.trash)}</button>`) + `<p class="small time">${esc(app)} · ${l.length} ${t('msgs')} · <button class="chip" data-a="openapp" data-v="${esc(app)}">${t('openApp')}</button></p>` +
+      `<div class="glass card"><div class="row"><div class="grow"><b>${t('mergeTitle')}</b><div class="small">${t('mergeDesc')}</div></div><button class="btn" data-a="mergeopen">${t('mergeBtn')}</button>${Object.values(P.merge || {}).includes(open.key) ? `<button class="btn danger" data-a="unmerge">${t('unmerge')}</button>` : ''}</div></div>` +
+      `<div class="glass card"><div class="row"><div data-a="setava" role="button" aria-label="${t('ava')}">${personAva(name, app)}</div><div class="grow"><b>${t('ava')}</b><div class="small">${t('avaHint')}</div></div>${avaOf(app, name) ? `<button class="btn danger" data-a="clrava">${t('avaDel')}</button>` : ''}</div></div>`;
+    let prev = 0;
+    for (const i of [...l].reverse()) {
+      if (i.ts - prev > 600000) h += `<div class="small time">${when(i.ts)}</div>`; prev = i.ts;
+      h += `<div class="glass bubble" data-a="item" data-v="${i.id}">${i.sub?`<b>${esc(i.sub)}</b>`:''}<div class="text">${esc(i.body)}</div>${trLine(i)}</div>`;
+    }
+  } else if (open.type === 'fin') {
+    const rules = P.finRules || [];
+    h = bar(t('finRules')) +
+      (window.__android ? '' : `<div class="glass group"><h3>✦ ${t('aiTxTitle')}</h3><div class="seg">${[['on', t('aiTxOn')], ['off', t('aiTxOff')]].map(([v, l]) => `<button class="chip ${(P.aiTx || 'on') === v ? 'on' : ''}" data-a="set" data-k="aiTx" data-v="${v}">${l}</button>`).join('')}</div><div class="small">${t('aiTxDesc')}</div><button class="btn" data-a="aireset">${t('aiTxReset')}</button></div>`) +
+      `<p class="small time">${t('finHint')}</p>` +
+      rules.map(r => `<div class="glass card"><div class="row"><div class="grow"><b>${esc(r.name || '—')}</b><div class="small">${r.kind === 'in' ? t('finIn') : t('finOut')} · ${r.app ? esc(r.app) : t('finAll')}</div><div class="small" style="font-family:ui-monospace,Menlo,monospace;word-break:break-all;margin-top:4px">${esc(r.re)}</div></div><button class="btn" data-a="finedit" data-v="${esc(r.id)}">${t('finEdit')}</button><button class="glass round" data-a="findel" data-v="${esc(r.id)}" aria-label="${t('delete')}">${icon(I.trash)}</button></div></div>`).join('') +
+      `<div class="glass group"><h3>${t('finForm')}</h3><input id="fr-name" class="field" placeholder="${t('finName')}"><input id="fr-app" class="field" placeholder="${t('finApp')}"><textarea id="fr-re" class="field" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${t('finRe')}" style="font-family:ui-monospace,Menlo,monospace"></textarea><select id="fr-kind" class="field"><option value="out">${t('finOut')}</option><option value="in">${t('finIn')}</option></select><div class="seg"><button class="btn" data-a="fintest">${t('finTest')}</button><button class="btn pri" data-a="finsave">${t('finSave')}</button></div><div id="fr-res" class="small"></div></div>`;
+  } else if (open.type === 'merge') {
+    const [app0] = JSON.parse(open.key);
+    const cs = [...conversations()].filter(([k]) => k !== open.key).sort((x, y) => (JSON.parse(y[0])[0] === app0) - (JSON.parse(x[0])[0] === app0));
+    h = `<div class="bar"><button class="glass round" data-a="mergeback" aria-label="back">${icon(I.back)}</button><h2>${t('mergeTitle')}</h2><span class="round"></span></div><p class="small time">${t('mergeHint')}</p>` +
+      (cs.length ? cs.map(([k, l]) => { const [a, n] = JSON.parse(k); return `<div class="glass card" data-a="mergeinto" data-v="${esc(k)}"><div class="row">${personAva(n, a)}<div class="grow"><b>${esc(n)}</b><div class="small">${esc(a)} · ${l.length} ${t('msgs')}</div></div></div></div>`; }).join('') : emptyBox(t('noChat')));
+  } else if (open.type === 'pick') {
+    const k = open.cat;
+    h = bar(t(k === 'chat' ? 'chatApps' : 'moneyApps')) + (apps().length ? `<div class="glass card">${apps().map(([a]) => `<div class="check" data-a="toggle" data-v="${esc(a)}">${appAva(a)}<b class="grow">${esc(a)}</b><span style="font-size:22px;color:var(--accent)">${cat(a)===k?'●':'○'}</span></div>`).join('')}</div>` : emptyBox(t('noApps')));
+  } else {
+    const seg = (key, opts) => `<div class="seg">${opts.map(([v,l]) => `<button class="chip ${String(P[key])===String(v)?'on':''}" data-a="set" data-k="${key}" data-v="${v}">${l}</button>`).join('')}</div>`;
+    const sw = (key, label) => `<div class="check" data-a="flip" data-v="${key}"><span class="grow">${label}</span><span style="font-size:22px;color:var(--accent)">${P[key]?'●':'○'}</span></div>`;
+    h = bar(t('settings')) +
+      `<div class="glass group"><h3>${t('theme')}</h3>${seg('theme',[['auto',t('auto')],['light',t('light')],['dark',t('dark')]])}<h3>${t('lang')}</h3>${seg('lang',[['vi','Tiếng Việt'],['en','English']])}<h3>${t('keep')}</h3>${seg('keep',[[7,t('w1')],[30,t('m1')],[90,t('m3')],[0,t('forever')]])}${sw('icons',t('icons'))}</div>` +
+      `<div class="glass group"><h3>${t('icTitle')}</h3><div class="small">${t('icHint')}</div>${[...new Set(items.map(i => i.app))].slice(0, 60).map(a => `<div class="row">${appAva(a)}<b class="grow cut">${esc(a)}</b><button class="btn" data-a="seticon" data-v="${esc(a)}">${t('icPick')}</button>${(P.appIcons || {})[a] ? `<button class="btn danger" data-a="clricon" data-v="${esc(a)}">${t('avaDel')}</button>` : ''}</div>`).join('')}</div>` +
+      `<div class="glass group"><h3>${t('backup')}</h3><button class="btn" data-a="export">${t('export')}</button><button class="btn" data-a="import">${t('import')}</button></div>` +
+      `<div class="glass group"><h3>${t('sheet')}</h3><input class="field" id="url" type="password" autocomplete="off" placeholder="${t('url')}" value="${esc(P.url)}" autocapitalize="off" autocorrect="off"><input class="field" id="token" type="password" autocomplete="off" placeholder="${t('token')}" value="${esc(P.token)}" autocapitalize="off" autocorrect="off"><button class="btn" data-a="secshow">${t('secShow')}</button><div>${sw('autoSync',t('autoSync'))}${sw('mask',t('mask'))}</div><button class="btn pri" data-a="push">${t('push')}</button><button class="btn" data-a="pull">${t('pull')}</button></div>` +
+      `<div class="glass group"><h3>${t('trTitle')}</h3>${seg('trEngine',[['google',t('trGoogle')], ...(IS_ANDROID ? [] : [['ai',t('trAi')]]), ['off',t('trOff')]])}<div class="small" style="margin-top:8px">${t('trDesc')}</div></div>` + (IS_ANDROID ? androidGroup() : `<div class="glass group"><h3>${t('aiTitle')}</h3><div id="aistat" style="font-size:14px">…</div></div>` + `<div class="glass group"><h3>${t('guideBtn')}</h3><ol>${t('guide').map(x => `<li>${x}</li>`).join('')}</ol><div class="small">${t('guideNote')}</div></div>`) +
+      `<div class="glass group"><h3>${t('danger')}</h3><button class="btn" data-a="demo">${t('demo')}</button><button class="btn danger" data-a="wipe">${t('wipe')}</button></div>`;
+  }
+  s.innerHTML = `<div class="inner">${h}</div>`; s.hidden = false;
+  if (open.type === 'settings') { fillAi(); fillAnd(); }
+  s.scrollTop = keep ? top : open.type === 'conv' ? s.scrollHeight : 0;
+}
+
+/* ---------- thanh điều hướng: kéo tay để chuyển tab ---------- */
+const TABS = ['feed','chat','archive','money','stats'];
+let navX = null, anim, drag = null, shown = -1;
+const centers = () => { const n = $('nav').getBoundingClientRect(); return [...$('#tabs').children].map(b => { const r = b.getBoundingClientRect(); return r.left - n.left + r.width/2; }); };
+const nearest = x => { const c = centers(); let k = 0; c.forEach((v,i) => { if (Math.abs(v-x) < Math.abs(c[k]-x)) k = i; }); return k; };
+function drawNav(x) {
+  navX = x;
+  // Khoét 1 hình tròn bán kính R quanh bubble (tâm bubble cách mép trên 1px) rồi bo 2 mép bằng cung f
+  const w = $('nav').clientWidth, y = 26, b = 92, r = 33, R = 31, f = 14, cy = 27;
+  const dy = y + f - cy, dx = Math.sqrt((R+f)*(R+f) - dy*dy), k = R / (R+f);
+  const xs = Math.min(Math.max(x, r + dx), w - r - dx);
+  const px = dx * k, py = cy + dy * k;
+  const path = `M${r} ${y} L${xs-dx} ${y} A${f} ${f} 0 0 1 ${xs-px} ${py} A${R} ${R} 0 0 0 ${xs+px} ${py} A${f} ${f} 0 0 1 ${xs+dx} ${y} L${w-r} ${y} A${r} ${r} 0 0 1 ${w} ${y+r} L${w} ${b-r} A${r} ${r} 0 0 1 ${w-r} ${b} L${r} ${b} A${r} ${r} 0 0 1 0 ${b-r} L0 ${y+r} A${r} ${r} 0 0 1 ${r} ${y}Z`;
+  $('#navshape').style.clipPath = $('#navshape').style.webkitClipPath = `path('${path}')`;
+  $('#navline path').setAttribute('d', path);
+  $('#bubble').style.transform = `translateX(${x-25}px)`;
+}
+function show(i) {
+  if (shown === i) return; shown = i;
+  $('#bubble').innerHTML = icon(I[TABS[i]]);
+  const sv = $('#bubble svg'), bb = sv.getBBox();
+  sv.setAttribute('viewBox', `${bb.x + bb.width/2 - 12} ${bb.y + bb.height/2 - 12} 24 24`);
+  [...$('#tabs').children].forEach((b,k) => b.classList.toggle('on', k === i));
+}
+function moveNav(instant) {
+  const target = centers()[TABS.indexOf(tab)];
+  cancelAnimationFrame(anim);
+  if (instant || navX === null) return drawNav(target);
+  const start = navX, t0 = performance.now();
+  const step = now => { const k = Math.min((now-t0)/280, 1); drawNav(start + (target-start) * (1 - Math.pow(1-k, 3))); if (k < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+/* Phần lõm của thanh không thể lùi sát mép hơn r+dx (~76px), nên đệm 2 bên sao cho icon ngoài cùng nằm đúng chỗ lõm */
+function fitTabs() {
+  const n = TABS.length, w = $('nav').clientWidth;
+  const p = Math.max(0, (76.5 - w / (2 * n)) / (1 - 1 / n));
+  $('#tabs').style.padding = `0 ${p}px`;
+}
+function renderTabs() {
+  $('#tabs').innerHTML = TABS.map(k => `<button>${icon(I[k])}<span>${t('t_'+k)}</span></button>`).join('');
+  fitTabs();
+  shown = -1; show(TABS.indexOf(tab)); moveNav();
+}
+(() => {
+  const nav = $('nav');
+  nav.addEventListener('pointerdown', e => {
+    cancelAnimationFrame(anim);
+    drag = {x0:e.clientX, left:nav.getBoundingClientRect().left, moved:false};
+    nav.setPointerCapture(e.pointerId);
+  });
+  nav.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (Math.abs(e.clientX - drag.x0) > 6) drag.moved = true;
+    if (!drag.moved) return;
+    const c = centers();
+    const x = Math.min(Math.max(e.clientX - drag.left, c[0]), c[c.length-1]);
+    drawNav(x); show(nearest(x));
+  });
+  const end = e => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    const cur = TABS.indexOf(tab);
+    const idx = e.type === 'pointercancel' ? cur : d.moved ? nearest(navX) : nearest(e.clientX - d.left);
+    if (idx !== cur) A.tab(TABS[idx]); else { show(idx); moveNav(); }
+  };
+  nav.addEventListener('pointerup', end);
+  nav.addEventListener('pointercancel', end);
+})();
+function render() { $('#main').innerHTML = ({feed:viewFeed, chat:viewChat, money:viewMoney, stats:viewStats, archive:viewArchive})[tab](); }
+function applyTheme() {
+  const dark = P.theme === 'dark' || (P.theme === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', applyTheme);
+
+/* ---------- dữ liệu ---------- */
+async function load() {
+  items = JSON.parse(await call('list'));
+  if (P.keep && !isNative) items = items.filter(i => i.ts >= Date.now() - P.keep*86400000);
+  items.sort((a,b) => b.ts - a.ts);
+  for (const i of items) if (i.bundle && /^[\w-]+(\.[\w-]+)+$/.test(i.bundle) && !bundleOf.has(i.app)) bundleOf.set(i.app, i.bundle);
+}
+async function refresh() {
+  await load();
+  if (document.activeElement?.id === 'q') $('#list').innerHTML = feedList(); else if (!/INPUT/.test(document.activeElement?.tagName)) { render(); if (open && open.type !== 'settings') renderSheet(true); }
+}
+const addItems = list => call('add', {items: JSON.stringify(list)});
+const valid = list => list.filter(i => i && typeof i.app === 'string' && Number.isFinite(i.ts)).map(i => ({id:String(i.id || uid()), app:i.app, title:String(i.title??''), sub:String(i.sub??''), body:String(i.body??''), ts:i.ts, bundle:String(i.bundle??'')}));
+const maskOtp = i => /otp|mã xác (thực|minh|nhận)|verification|code/i.test(`${i.title} ${i.sub} ${i.body}`) ? {...i, title:i.title.replace(/\b\d{4,8}\b/g,'••••'), sub:i.sub.replace(/\b\d{4,8}\b/g,'••••'), body:i.body.replace(/\b\d{4,8}\b/g,'••••')} : i;
+async function gs(payload) {
+  if (!/^https:\/\//.test(P.url) || !P.token) throw new Error(t('needUrl'));
+  const r = await call('http', {url:P.url, body:JSON.stringify({token:P.token, ...payload})});
+  let j; try { j = JSON.parse(r.text); } catch (e) { throw new Error('HTTP ' + r.status); }
+  if (!j.ok) throw new Error(j.error || 'HTTP ' + r.status);
+  return j;
+}
+/* ---------- sao lưu cài đặt + dữ liệu phụ (lưu trữ, ảnh đại diện, gộp hội thoại, quy tắc tài chính, icon app…) ---------- */
+const LOCAL_KEYS = ['url', 'token', 'synced', 'noteSkip', 'setHash'];   // chỉ có ý nghĩa trên máy này, không đưa vào bản sao lưu
+const settingsBlob = () => { const o = {}; for (const k of Object.keys(P)) if (!LOCAL_KEYS.includes(k)) o[k] = P[k]; return o; };
+function applySettings(b) {
+  if (!b || typeof b !== 'object') return;
+  for (const k of Object.keys(b)) {
+    const v = b[k];
+    if (LOCAL_KEYS.includes(k) || v === undefined || v === null) continue;
+    if (k === 'archive') { const a = (P.archive ||= []); for (const x of v) if (x && x.id && !a.some(y => y.id === x.id)) a.push(x); }
+    else if (k === 'finRules') { const a = (P.finRules ||= []); for (const x of v) { if (!x || !x.id) continue; const j = a.findIndex(y => y.id === x.id); if (j >= 0) a[j] = x; else a.push(x); } }
+    else if (typeof v === 'object' && !Array.isArray(v) && P[k] && typeof P[k] === 'object') Object.assign(P[k], v);   // cats, avatars, merge, schemes, appIcons
+    else P[k] = v;
+  }
+}
+async function afterSettingsApplied() {
+  await savePrefs(); applyTheme(); await call('theme', {mode: P.theme}); renderTabs(); render();
+}
+const hashStr = x => { let h = 5381; for (let i = 0; i < x.length; i++) h = ((h << 5) + h + x.charCodeAt(i)) | 0; return h; };
+let setUnsupported = false;
+async function pushSettings(quiet) {
+  const blob = JSON.stringify(settingsBlob()), h = blob.length + ':' + hashStr(blob);
+  if (quiet && P.setHash === h) return;
+  const r = await gs({action:'pushSettings', blob});
+  if (!r.settings) { const e = new Error(t('needScript')); e.code = 'NEEDSCRIPT'; throw e; }
+  P.setHash = h; await savePrefs();
+}
+async function pullSettings() {
+  const r = await gs({action:'pullSettings'});
+  if (!r.settings) { const e = new Error(t('needScript')); e.code = 'NEEDSCRIPT'; throw e; }
+  if (!r.blob) return false;
+  applySettings(JSON.parse(r.blob)); await afterSettingsApplied(); return true;
+}
+let pushing = false;
+async function push(all, quiet) {
+  if (pushing) return; pushing = true;
+  try {
+    // đẩy tay: gửi tất cả (script tự bỏ dòng trùng). Tự đẩy: chỉ gửi phần mới
+    const list = [...items].reverse().filter(i => all || i.ts > P.synced);
+    let n = 0;
+    for (let k = 0; k < list.length; k += 500) n += (await gs({action:'push', items: list.slice(k,k+500).map(i => P.mask ? maskOtp(i) : i)})).added;
+    if (list.length) { P.synced = list[list.length-1].ts; await savePrefs(); }
+    if (!quiet) toast(t('pushed').replace('{n}', n));
+  } finally { pushing = false; }
+}
+function demo() {
+  const now = Date.now(), m = (min, app, title, body, sub='') => ({id:uid(), app, title, sub, body, ts: now - min*60000});
+  return [m(2,'Telegram','Ads','Meta Ads – krj5\nNgưỡng thanh toán: 1.904.295đ'), m(3,'Telegram','Ads','TỔNG KẾT hôm qua\nĐã chi: 720.527 đ'), m(9,'Vietcombank','Biến động số dư','SD TK 0123 +1,250,000VND lúc 15-12-2026 08:20. ND: ship COD'),
+    m(30,'MB Bank','Thông báo biến động số dư','TK 09xxx GD: -350,000VND 15/12/26. SD: 4,200,000VND'), m(55,'Telegram','Seller Notification','Tổng kết ngày 14/12'), m(80,'Zalo','Nguyễn Lan','Shop ơi còn hàng không?'), m(81,'Zalo','Nguyễn Lan','Ship về Đà Nẵng nhé'),
+    m(200,'Shopee','Đơn hàng','Đơn của bạn đang được giao'), m(1500,'MoMo','Nhận tiền','+200.000đ từ Trần Minh'), m(1600,'Gmail','GitHub','Run failed: Build iOS IPA')];
+}
+
+/* ---------- sự kiện ---------- */
+const A = {
+  tab: v => { tab = v; try { localStorage.setItem('bunny.lasttab', v); } catch (e) {} limit = 150; renderTabs(); render(); $('#main').scrollTop = 0; },
+  app: v => { appF = v; limit = 150; render(); },
+  more: () => { limit += 150; $('#list').innerHTML = feedList(); },
+  mp: v => { mPeriod = v; aiText = ''; render(); },
+  sp: v => { sPeriod = v; recapText = ''; recapAi = false; render(); },
+  noteClose: () => { P.noteSkip = Date.now(); savePrefs(); render(); },
+  delBroken: async () => {
+    const ids = items.filter(i => !i.title && !i.sub && !i.body).map(i => i.id);
+    if (!ids.length || !await dialog(t('askDelBroken').replace('{n}', ids.length), true)) return;
+    await call('delete', {ids}); await load(); render();
+  },
+  recap: async () => {
+    const list = inRange(sPeriod); if (!list.length) return;
+    recapText = t('aiWait'); recapAi = false; render();
+    const sys = P.lang === 'vi' ? 'Bạn là trợ lý tóm tắt thông báo điện thoại. Trả lời bằng tiếng Việt, tối đa 8 dòng gạch đầu dòng ngắn. Nêu tin nhắn cần trả lời, giao dịch tiền đáng chú ý, cảnh báo hoặc lỗi. Không tự tính lại tổng tiền, không bịa thông tin.'
+      : 'You summarize phone notifications. Reply in English, at most 8 short bullet lines. Mention messages needing a reply, notable money movements, warnings or errors. Do not recompute totals or invent facts.';
+    const name = t('recap_' + sPeriod).replace(/^Recap\s+/i, '');
+    let text = '', why = '';
+    for (const budget of [2400, 1000]) {   // quá dài thì thử lại bản ngắn hơn
+      try {
+        const r = await call('ai', {system: sys, prompt: `${P.lang === 'vi' ? 'Tóm tắt thông báo' : 'Summarize notifications'} (${name}):\n` + digest(list, budget)});
+        if (r.ok) { text = r.text; recapAi = true; }
+        break;
+      } catch (e) { why = e.message; }
+    }
+    if (!text) {
+      let st = 'unknown'; try { st = await call('aiStatus'); } catch (e) {}
+      text = localRecap(list) + '\n\n' + (why && st === 'ready' ? t('err') + why : (t('ai_' + st) || ''));
+    }
+    recapText = text; render();
+  },
+  conv: v => { open = {type:'conv', key:v}; renderSheet(); },
+  setava: () => $('#avfile').click(),
+  statapp: v => {
+    appF = v; q = '';
+    if (sPeriod === 'all') fR = null;
+    else { const [a, b] = range(sPeriod); fR = {p: sPeriod, a, b}; }   // giữ cả khoảng thời gian đang xem ở Thống kê
+    A.tab('feed');
+  },
+  clrper: () => { fR = null; render(); },
+  fper: v => {
+    if (!v) fR = null;
+    else if (v === 'custom') { const d0 = new Date(); d0.setHours(0,0,0,0); if (!(fR && fR.p === 'custom')) fR = {p:'custom', a:+d0, b:+d0 + 86400000}; }
+    else fR = {p:v};
+    render();
+  },
+  clrava: async () => {
+    const [app, name] = JSON.parse(open.key);
+    for (const key of Object.keys(P.avatars || {})) { try { const [x, y] = JSON.parse(key); if (nz(x) === app && nz(y) === name) delete P.avatars[key]; } catch (e) {} }
+    await savePrefs(); renderSheet(true); render();
+  },
+  aireset: () => { aiTxCache = {}; aiTxTried.clear(); aiTxSave(); toast(t('aiTxResetOk')); render(); },
+  finrules: () => { open = {type:'fin'}; finEdit = null; renderSheet(); },
+  finedit: v => { const r = (P.finRules || []).find(x => x.id === v); if (!r) return; finEdit = v; $('#fr-name').value = r.name || ''; $('#fr-app').value = r.app || ''; $('#fr-re').value = r.re; $('#fr-kind').value = r.kind === 'in' ? 'in' : 'out'; $('#fr-name').scrollIntoView({block:'center'}); },
+  findel: async v => { P.finRules = (P.finRules || []).filter(x => x.id !== v); await savePrefs(); renderSheet(true); render(); },
+  fintest: () => {
+    const re = $('#fr-re').value.trim(), app = $('#fr-app').value.trim(), kind = $('#fr-kind').value, out = $('#fr-res');
+    if (!re) { out.textContent = t('finNeed'); return; }
+    try { new RegExp(re, 'ius'); } catch (e) { out.textContent = t('finBad'); return; }
+    const r = {re, app, kind}, hits = [];
+    for (const i of items) { const v = ruleAmount(r, `${i.title} ${i.sub} ${i.body}`, i.app); if (v !== null) hits.push(`${i.app}: ${fmt(v)}`); }
+    out.textContent = hits.length ? `${t('finOK').replace('{n}', hits.length)}\n${hits.slice(0, 3).join('\n')}` : t('finNone');
+    out.style.whiteSpace = 'pre-wrap';
+  },
+  finsave: async () => {
+    const name = $('#fr-name').value.trim(), app = $('#fr-app').value.trim(), re = $('#fr-re').value.trim(), kind = $('#fr-kind').value, out = $('#fr-res');
+    if (!re) { out.textContent = t('finNeed'); return; }
+    try { new RegExp(re, 'ius'); } catch (e) { out.textContent = t('finBad'); return; }
+    const rules = (P.finRules ||= []), rule = {id: finEdit || 'r' + Date.now(), name: name || re.slice(0, 24), app, kind, re};
+    const k = rules.findIndex(x => x.id === rule.id); if (k >= 0) rules[k] = rule; else rules.push(rule);
+    finEdit = null; await savePrefs(); renderSheet(); render();
+  },
+  secshow: () => { const u = $('#url'), k = $('#token'), show = u.type === 'password'; u.type = k.type = show ? 'text' : 'password'; $('[data-a="secshow"]').textContent = t(show ? 'secHide' : 'secShow'); },
+  seticon: v => { iconTarget = v; $('#icfile').click(); },
+  clricon: async v => { if (P.appIcons) delete P.appIcons[v]; icons.delete(v); await savePrefs(); renderSheet(true); render(); },
+  mergeopen: () => { open = {type:'merge', key: open.key}; renderSheet(); },
+  mergeback: () => { open = {type:'conv', key: open.key}; renderSheet(); },
+  mergeinto: async v => {
+    const src = open.key, m = (P.merge ||= {});
+    for (const k of Object.keys(m)) if (m[k] === src) m[k] = v;   // những hội thoại đã gộp vào đây thì đi theo
+    m[src] = v; await savePrefs();
+    open = {type:'conv', key: v}; toast(t('merged')); render(); renderSheet();
+  },
+  unmerge: async () => {
+    const m = (P.merge ||= {});
+    for (const k of Object.keys(m)) if (m[k] === open.key) delete m[k];
+    await savePrefs(); open = {type:'conv', key: open.key}; render(); renderSheet();
+  },
+  openapp: v => openApp(v),
+  listener: () => call('openListenerSettings').then(() => setTimeout(fillAnd, 1500)),
+  filterapps: () => call('openFilter'),
+  battery: () => call('openBattery'),
+  pick: v => { open = {type:'pick', cat:v}; renderSheet(); },
+  settings: () => { open = {type:'settings'}; renderSheet(); },
+  close: () => { open = null; renderSheet(); render(); },
+  toggle: async v => { P.cats[v] = cat(v) === open.cat ? 'none' : open.cat; await savePrefs(); renderSheet(true); },
+  item: async (v, el) => {
+    const fromArc = el?.dataset.arc === '1';
+    const arcd = (P.archive || []).find(x => x.id === v);
+    const i = (fromArc ? arcd : items.find(x => x.id === v)) || items.find(x => x.id === v) || arcd; if (!i) return;
+    const m = $('#mask');
+    m.innerHTML = `<div class="glass dialog" style="max-height:75vh;overflow:auto"><b>${esc(i.app)}</b><div class="small">${when(i.ts)}</div><p><b>${esc(i.title)}</b></p><p><b>${esc(i.sub)}</b></p><p class="text">${esc(i.body)}</p>${trBox(i)}<button class="btn" data-r="openapp" style="margin-top:10px;width:100%">${t('openApp')} ${esc(i.app)}</button><div class="actions">${fromArc ? '' : `<button class="btn danger" data-r="del">${t('delete')}</button>`}<button class="btn" data-r="${arcd ? 'unarch' : 'arch'}">${arcd ? t('unarchive') : t('archive')}</button><button class="btn pri" data-r="ok">${t('done')}</button></div></div>`;
+    m.hidden = false;
+    m.onclick = async e => {
+      const r = e.target.closest('[data-r]')?.dataset.r; if (!r && e.target !== m) return;
+      m.hidden = true;
+      if (r === 'openapp') { openApp(i.app); return; }
+      if (r === 'arch') { const a = (P.archive ||= []); if (!a.some(x => x.id === i.id)) a.unshift({...i, archivedAt: Date.now()}); await savePrefs(); toast(t('archived')); render(); if (open) renderSheet(true); return; }
+      if (r === 'unarch') { P.archive = (P.archive || []).filter(x => x.id !== i.id); await savePrefs(); toast(t('unarchived')); render(); if (open) renderSheet(true); return; }
+      if (r === 'del' && await dialog(t('askDel'), true)) { await call('delete', {ids:[v]}); await load(); render(); if (open) renderSheet(true); }
+    };
+  },
+  delconv: async () => { const l = conversations().get(open.key); if (await dialog(t('askDelConv'), true)) { await call('delete', {ids:l.map(i=>i.id)}); await load(); open = null; renderSheet(); render(); } },
+  set: async (v, el) => {
+    const k = el.dataset.k, val = k === 'keep' ? Number(v) : v;
+    if (k === 'keep' && val && items.some(i => i.ts < Date.now() - val*86400000) && !await dialog(t('askKeep'), true)) return;
+    P[k] = val; await savePrefs();
+    if (k === 'keep') await load();
+    if (k === 'theme') { await call('theme', {mode:val}); applyTheme(); }
+    renderTabs(); render(); renderSheet(true);
+  },
+  flip: async v => { P[v] = !P[v]; await savePrefs(); if (v === 'icons') { icons.clear(); render(); } renderSheet(true); },
+  export: () => call('share', {name:`thongbao-${new Date().toISOString().slice(0,10)}.json`, content: JSON.stringify({version:2, settings:settingsBlob(), items})}),
+  import: () => $('#file').click(),
+  push: async () => { await push(true); await pushSettings(false); toast(t('setSynced')); },
+  pull: async () => { const n = await addItems(valid((await gs({action:'pull'})).items)); const restored = await pullSettings(); await load(); render(); toast(t('imported').replace('{n}', n) + (restored ? ' · ' + t('setRestored') : '')); },
+  demo: async () => { await addItems(demo()); await load(); open = null; renderSheet(); render(); },
+  wipe: async () => { if (await dialog(t('askWipe'), true)) { await call('delete', {ids:items.map(i=>i.id)}); P.synced = 0; await savePrefs(); await load(); open = null; renderSheet(); render(); } },
+  ai: async () => {
+    const f = finance(); aiText = t('aiWait'); render();
+    const lines = f.tx.slice(0,40).map(i => `${fmt(i.v)} | ${i.app} | ${maskOtp(i).body.slice(0,80)}`).join('\n');
+    try {
+      const r = await call('ai', {system: P.lang === 'vi' ? 'Bạn là trợ lý thu chi. Trả lời bằng tiếng Việt, tối đa 6 dòng. Không tự tính lại số liệu.' : 'You are a money assistant. Reply in English, at most 6 lines. Do not recompute totals.',
+        prompt: `Thu: ${f.inc} VND. Chi: ${f.exp} VND.\n${lines}\nNhận xét các khoản đáng chú ý.`});
+      aiText = r.ok ? r.text : t('aiNo');
+    } catch (e) { aiText = t('err') + e.message; }
+    render();
+  }
+};
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  try { await A[el.dataset.a](el.dataset.v, el); } catch (err) { toast(t('err') + err.message); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { q = e.target.value; limit = 150; $('#list').innerHTML = feedList(); }
+  if (e.target.id === 'url' || e.target.id === 'token') { const v = e.target.value.trim(); if (P[e.target.id] !== v) { P[e.target.id] = v; P.synced = 0; savePrefs(); } }
+});
+document.addEventListener('change', e => { if (e.target.id === 'from') { from = e.target.value; recapText = ''; render(); } if (e.target.id === 'to') { to = e.target.value; recapText = ''; render(); } });
+$('#file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text()); if (!Array.isArray(j.items)) throw 0;
+    const n = await addItems(valid(j.items));
+    applySettings(j.settings || {cats:j.cats, avatars:j.avatars, archive:j.archive, merge:j.merge});   // file bản cũ chỉ có 4 mục này
+    await afterSettingsApplied(); await load(); render(); toast(t('imported').replace('{n}', n));
+  } catch (err) { toast(t('badFile')); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id !== 'fFrom' && e.target.id !== 'fTo') return;
+  const f = $('#fFrom').value, g = $('#fTo').value;
+  fR = {p:'custom', a: f ? +new Date(f + 'T00:00:00') : 0, b: g ? +new Date(g + 'T23:59:59.999') + 1 : Infinity};
+  render();
+});
+$('#icfile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f || !iconTarget) return;
+  try {
+    const url = URL.createObjectURL(f), img = new Image();
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+    const S = 128, c = document.createElement('canvas'); c.width = c.height = S;
+    const m = Math.min(img.naturalWidth, img.naturalHeight), sx = (img.naturalWidth - m) / 2, sy = (img.naturalHeight - m) / 2;
+    c.getContext('2d').drawImage(img, sx, sy, m, m, 0, 0, S, S);
+    URL.revokeObjectURL(url);
+    (P.appIcons ||= {})[iconTarget] = c.toDataURL('image/png');
+    await savePrefs(); renderSheet(true); render();
+  } catch (err) { toast(t('err') + (err.message || '')); }
+});
+$('#avfile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f || !open || open.type !== 'conv') return;
+  try {
+    const url = URL.createObjectURL(f), img = new Image();
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+    const S = 160, c = document.createElement('canvas'); c.width = c.height = S;
+    const m = Math.min(img.naturalWidth, img.naturalHeight), sx = (img.naturalWidth - m) / 2, sy = (img.naturalHeight - m) / 2;
+    c.getContext('2d').drawImage(img, sx, sy, m, m, 0, 0, S, S);
+    URL.revokeObjectURL(url);
+    const [ap, nm] = JSON.parse(open.key);
+    for (const key of Object.keys(P.avatars || {})) { try { const [x, y] = JSON.parse(key); if (nz(x) === ap && nz(y) === nm) delete P.avatars[key]; } catch (e) {} }
+    (P.avatars ||= {})[open.key] = c.toDataURL('image/jpeg', 0.85);
+    await savePrefs(); renderSheet(true); render();
+  } catch (err) { toast(t('err') + (err.message || '')); }
+});
+addEventListener('resize', () => { fitTabs(); navX = null; moveNav(true); });
+let ready = false;
+const autoSync = () => {
+  if (!(ready && P.autoSync && P.url && P.token)) return;
+  push(false, true).then(() => setUnsupported ? 0 : pushSettings(true))
+    .catch(err => { if (err.code === 'NEEDSCRIPT') { setUnsupported = true; return; } toast(t('err') + err.message); });
+};
+window.onNativeRefresh = async () => { if (!ready) return; await refresh(); autoSync(); };
+(async () => {
+  try {
+    Object.assign(P, JSON.parse(await call('getPrefs') || '{}'));
+    applyTheme(); await call('theme', {mode:P.theme});
+    await load();
+  } catch (e) { toast(t('err') + e.message); }
+  ready = true; renderTabs(); render(); autoSync();
+})();
+</script>
+</body>
+</html>
