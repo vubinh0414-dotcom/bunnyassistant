@@ -59,6 +59,7 @@ class MainActivity : Activity() {
         noti = NotiHost(this)
         root = RootLayout(this, listOf(tx, neko, noti))
         setContentView(root)
+        updateBarIcons()   // phải gọi sau setContentView: trước đó cửa sổ chưa có DecorView
 
         root.setOnApplyWindowInsetsListener { _, wi ->
             var top = 0
@@ -98,15 +99,18 @@ class MainActivity : Activity() {
         }
         // Ảnh xem trước trong màn hình đa nhiệm để trống, không lộ số liệu
         if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false)
-        updateBarIcons()
     }
 
     private fun updateBarIcons() {
         if (Build.VERSION.SDK_INT >= 30) {
-            val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-            val c = window.insetsController ?: return
-            val mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-            c.setSystemBarsAppearance(if (night) 0 else mask, mask)
+            try {
+                val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+                val c = window.insetsController ?: return
+                val mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                c.setSystemBarsAppearance(if (night) 0 else mask, mask)
+            } catch (e: Exception) {
+                // chỉ là màu biểu tượng thanh trạng thái, lỗi thì bỏ qua
+            }
         }
     }
 
