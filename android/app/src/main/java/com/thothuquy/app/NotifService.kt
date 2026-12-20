@@ -28,7 +28,15 @@ class NotifService : NotificationListenerService() {
         try {
             val pkg = sbn.packageName ?: return
             if (pkg == packageName) return
-            val appId = if (sbn.user != Process.myUserHandle()) "$pkg#work" else pkg
+            // Thông báo từ không gian khác: Dual Messenger (user 95-99), Thư mục bảo mật Samsung (user 150-160), còn lại là hồ sơ công việc
+            val uid = sbn.userId
+            val kind = when {
+                sbn.user == Process.myUserHandle() -> ""
+                uid in 95..99 -> "dual"
+                uid in 150..160 -> "secure"
+                else -> "work"
+            }
+            val appId = if (kind.isNotEmpty()) "$pkg#work" else pkg
             val n = sbn.notification ?: return
             if ((n.flags and Notification.FLAG_GROUP_SUMMARY) != 0) return
 
@@ -74,7 +82,7 @@ class NotifService : NotificationListenerService() {
                 o.put("sub", sub)
                 o.put("body", body)
                 o.put("ts", sbn.postTime)
-                o.put("bundle", pkg)
+                o.put("bundle", if (kind.isNotEmpty()) "$pkg#$kind" else pkg)   // hậu tố #dual / #secure / #work để giao diện vẽ huy hiệu
                 saved = NotiStore.addLive(this, o)
             }
 

@@ -41,3 +41,9 @@ hoặc `cd android && gradle assembleRelease` (cần JDK 17, gradle 8.9).
 4. Giao dịch: chọn app ngân hàng trong Rule như bản Android cũ.
 
 **Khác bản iPhone:** không có Recap AI và AI nhận giao dịch (tạm bỏ). Dịch tiếng Trung dùng Google. Icon app lấy thẳng từ app đã cài. Bấm tên app để mở đúng app.
+
+## Mở app bằng địa chỉ (iPhone)
+`bunny://giaodich`, `bunny://tietkiem`, `bunny://lichsu` mở thẳng app nhỏ tương ứng (dùng được trong Phím tắt, Safari, widget). Đang bật khóa thì sau khi mở khóa sẽ vào đúng app nhỏ đó.
+
+## Android: huy hiệu không gian khác
+Thông báo từ Dual Messenger, hồ sơ công việc, Thư mục bảo mật có huy hiệu nhỏ ở góc icon app (và được tách nhóm riêng).

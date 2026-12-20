@@ -43,25 +43,50 @@ object Net {
         }
     }
 
-    /** Dịch bằng máy chủ dịch của Google (giống bản iPhone). */
-    fun translate(text: String, target: String): String {
-        val src = text.trim().take(2000)
-        if (src.isEmpty()) return ""
-        val tl = if (target == "en") "en" else "vi"
-        val enc = java.net.URLEncoder.encode(src, "UTF-8")
-        val r = request(
-            "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=$tl&dt=t",
-            "POST", mapOf("Content-Type" to "application/x-www-form-urlencoded; charset=utf-8"), "q=$enc", 20000
-        )
-        val root = JSONArray(r.second)
-        val segs = root.getJSONArray(0)
+    private const val UA = "Mozilla/5.0 (Linux; Android 15; SM-S938B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"
+
+    private fun parseTranslate(body: String): String {
+        val segs = JSONArray(body).getJSONArray(0)
         val sb = StringBuilder()
         for (i in 0 until segs.length()) {
             val seg = segs.optJSONArray(i) ?: continue
             sb.append(seg.optString(0, ""))
         }
-        val out = sb.toString()
-        if (out.isEmpty()) throw IllegalStateException("empty")
-        return out
+        return sb.toString()
+    }
+
+    /** Dịch bằng máy chủ dịch của Google (giống bản iPhone). Thử POST rồi GET, kèm User-Agent như trình duyệt. */
+    fun translate(text: String, target: String): String {
+        val src = text.trim().take(2000)
+        if (src.isEmpty()) return ""
+        val tl = if (target == "en") "en" else "vi"
+        val base = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + tl + "&dt=t"
+        var lastErr = "không rõ"
+        for (attempt in 0..1) {
+            try {
+                val r = if (attempt == 0) {
+                    request(
+                        base, "POST",
+                        mapOf("User-Agent" to UA, "Accept" to "*/*", "Content-Type" to "application/x-www-form-urlencoded; charset=utf-8"),
+                        "q=" + java.net.URLEncoder.encode(src, "UTF-8"), 20000
+                    )
+                } else {
+                    request(
+                        base + "&q=" + java.net.URLEncoder.encode(src.take(1200), "UTF-8"), "GET",
+                        mapOf("User-Agent" to UA, "Accept" to "*/*"), null, 20000
+                    )
+                }
+                if (r.first != 200) {
+                    lastErr = "HTTP " + r.first
+                    continue
+                }
+                val out = parseTranslate(r.second)
+                if (out.isNotEmpty()) return out
+                lastErr = "trống"
+            } catch (e: Exception) {
+                lastErr = e.javaClass.simpleName + " " + (e.message ?: "")
+            }
+        }
+        throw IllegalStateException(lastErr)
     }
 }

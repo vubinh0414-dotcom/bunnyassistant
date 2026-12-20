@@ -35,6 +35,10 @@ targets:
           - en
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
+        CFBundleURLTypes:
+          - CFBundleURLName: com.thothuquy.app
+            CFBundleURLSchemes:
+              - bunny
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIApplicationSceneManifest:

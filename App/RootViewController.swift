@@ -231,6 +231,24 @@ final class RootViewController: UIViewController, UIGestureRecognizerDelegate {
         if animated { animate(to: 0) } else { isOpen = false; setProgress(0) }
     }
 
+    // MARK: - mở bằng địa chỉ bunny://
+
+    /// bunny://giaodich, bunny://tietkiem, bunny://lichsu: mở thẳng app nhỏ tương ứng.
+    func handle(url: URL) {
+        guard url.scheme?.lowercased() == "bunny" else { return }
+        var key = (url.host ?? "").lowercased()
+        if key.isEmpty { key = url.pathComponents.dropFirst().first?.lowercased() ?? "" }
+        let map: [String: Int] = ["giaodich": 0, "tx": 0, "tietkiem": 1, "neko": 1, "lichsu": 2, "thongbao": 2]
+        guard let i = map[key] else { return }
+        if locked {
+            // đang khoá: mở khoá xong mới vào app nhỏ được chọn
+            preferred = i
+            UserDefaults.standard.set(i, forKey: RootViewController.savedKey)
+            return
+        }
+        select(i, animated: true)
+    }
+
     // MARK: - khoá ứng dụng (chỉ cài trong Giao dịch, áp dụng cho cả app lớn)
 
     private func setLocked(_ on: Bool) {
