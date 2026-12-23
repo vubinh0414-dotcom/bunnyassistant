@@ -48,7 +48,14 @@ class NotifService : NotificationListenerService() {
             var lines = ""
             val arr = ex.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)
             if (arr != null && arr.isNotEmpty()) lines = arr.joinToString("\n") { it.toString().trim() }
-            val body = if (big.isNotEmpty()) big else if (small.isNotEmpty()) small else lines
+            var body = if (big.isNotEmpty()) big else if (small.isNotEmpty()) small else lines
+            var subLine = sub
+            // Telegram hay gửi cả bản 1 dòng lẫn bản nhiều dòng của cùng một tin: bỏ phần lặp, giữ bản đầy đủ
+            val fs = subLine.replace(Regex("\\s+"), " ").trim().lowercase()
+            val fb = body.replace(Regex("\\s+"), " ").trim().lowercase()
+            if (fs.isNotEmpty() && fb.isNotEmpty()) {
+                if (fs == fb || fb.contains(fs)) subLine = "" else if (fs.contains(fb)) body = ""
+            }
             val text = listOf(title, body).filter { it.isNotEmpty() }.joinToString("\n")
             if (text.isEmpty()) return
 
@@ -79,7 +86,7 @@ class NotifService : NotificationListenerService() {
                 o.put("id", UUID.randomUUID().toString())
                 o.put("app", label)
                 o.put("title", title)
-                o.put("sub", sub)
+                o.put("sub", subLine)
                 o.put("body", body)
                 o.put("ts", sbn.postTime)
                 o.put("bundle", if (kind.isNotEmpty()) "$pkg#$kind" else pkg)   // hậu tố #dual / #secure / #work để giao diện vẽ huy hiệu

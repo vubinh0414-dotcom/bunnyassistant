@@ -66,8 +66,8 @@ class NotiHost(activity: MainActivity) : Host(activity, "lichsu.appassets.local"
                 val r = Net.request(url, "POST", mapOf("Content-Type" to "text/plain;charset=utf-8"), m.optString("body", ""), 60000)
                 JSONObject().put("status", r.first).put("text", r.second)
             }
-            // Android không có Apple Intelligence: Recap AI và AI nhận giao dịch tạm bỏ qua
-            "ai" -> JSONObject().put("ok", false)
+            // Android không có Apple Intelligence: dùng Gemini (Google) bằng khóa API của người dùng
+            "ai" -> Gemini.call(m)
             "aiStatus" -> "unsupported"
             "openURL" -> openUrl(m.optString("url"))
             "translate" -> Net.translate(m.optString("text"), m.optString("target", "vi"))

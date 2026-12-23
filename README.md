@@ -47,3 +47,17 @@ hoặc `cd android && gradle assembleRelease` (cần JDK 17, gradle 8.9).
 
 ## Android: huy hiệu không gian khác
 Thông báo từ Dual Messenger, hồ sơ công việc, Thư mục bảo mật có huy hiệu nhỏ ở góc icon app (và được tách nhóm riêng).
+
+## Lưu ý khi tạo Phím tắt trên iPhone (hay bị miss thông báo)
+**Đừng gom tất cả app vào 1 Phím tắt / 1 tự động hóa.** Khi 1 thông báo đến, Phím tắt đó chạy; nếu nó chưa chạy xong mà thông báo kế tiếp đã tới thì
+lần chạy kế tiếp không kịp khởi động và thông báo đó bị miss (hay gặp khi nhiều thông báo đến liên tục).
+
+**Cách khắc phục (đã kiểm chứng):** mỗi app 1 tự động hóa riêng.
+1. Phím tắt > Tự động hóa > Tạo > **Thông báo** > chọn **đúng 1 app**.
+2. Thêm tác vụ **Lưu thông báo** (Lịch sử thông báo) và/hoặc **Thêm giao dịch từ thông báo** (Giao dịch) của Bunny Assistant, điền các trường như hướng dẫn.
+3. Chọn "Chạy ngay" và tắt "Thông báo khi chạy".
+4. Lặp lại cho từng app. Mỗi app có Phím tắt riêng nên các thông báo của các app khác nhau không còn chờ nhau.
+
+## Android: AI bằng Gemini (khóa API của bạn)
+Lịch sử thông báo > Cài đặt > Gemini: dán khóa API (lấy miễn phí ở aistudio.google.com), có nút Thử kết nối. Bật các tính năng: tóm tắt thông báo chưa đọc ở đầu trang,
+Recap thống kê, nhận xét thu chi. Thông báo OTP không bao giờ được gửi đi, dãy số dài (số tài khoản, thẻ) bị che. Khóa chỉ lưu trên máy, không vào bản sao lưu.
