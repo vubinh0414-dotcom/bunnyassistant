@@ -69,7 +69,6 @@ class RootLayout(private val activity: MainActivity, private val hosts: List<Hos
         buildDrawer()
 
         content.setBackgroundColor(Color.BLACK)
-        content.clipToOutline = true
         content.outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(view: View, outline: Outline) {
                 outline.setRoundRect(0, 0, view.width, view.height, cornerPx)
@@ -159,6 +158,7 @@ class RootLayout(private val activity: MainActivity, private val hosts: List<Hos
     private fun applyProgress() {
         content.translationX = drawerW * progress
         cornerPx = 26f * density * progress
+        content.clipToOutline = progress > 0.001f   // chỉ cắt bo góc khi ngăn kéo đang mở / kéo, lúc nghỉ thì không để WebView vẽ qua lớp cắt
         content.invalidateOutline()
         drawer.alpha = progress
         drawer.translationX = -26f * density * (1f - progress)

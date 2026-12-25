@@ -82,6 +82,8 @@ abstract class Host(val activity: MainActivity, val domain: String, val dir: Str
         web = w
         w.setBackgroundColor(Color.TRANSPARENT)
         w.overScrollMode = View.OVER_SCROLL_NEVER
+        w.isVerticalScrollBarEnabled = false
+        w.isHorizontalScrollBarEnabled = false
         val s = w.settings
         s.javaScriptEnabled = true
         s.domStorageEnabled = true
